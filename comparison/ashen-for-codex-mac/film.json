@@ -1,0 +1,9 @@
+{
+  "title": "THE LAST TOMORROW — Deluge",
+  "fps": 24,
+  "frames": 144,
+  "cuts": [0, 72],
+  "floor_shots": [1, 2],
+  "proofs": [16, 88, 132],
+  "master": {"width":1920,"scale":2,"samples":8}
+}

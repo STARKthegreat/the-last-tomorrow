@@ -1,6 +1,6 @@
 window.qa = {
   draw() {
-    renderer.render(scene, camera);
+    pipeline.render();
   },
   get state() {
     return [

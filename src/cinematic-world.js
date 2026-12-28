@@ -1,3 +1,4 @@
+import {surfacePBR,groundDetail,wet} from './realism.js';
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 let seed=2230;
@@ -40,7 +41,7 @@ export function batchEnvironment(root){
   buckets.get(material).push(g);
  });
  const result=new THREE.Group();result.name=root.name+'-baked';
- for(const [m,gs]of buckets){texturedMaterial(m,concrete);const geometry=mergeGeometries(gs);if(!geometry)continue;const o=new THREE.Mesh(geometry,m);o.castShadow=true;o.receiveShadow=true;result.add(o);gs.forEach(g=>g.dispose());}
+ for(const [m,gs]of buckets){surfacePBR(m);const geometry=mergeGeometries(gs);if(!geometry)continue;const o=new THREE.Mesh(geometry,m);o.castShadow=true;o.receiveShadow=true;result.add(o);gs.forEach(g=>g.dispose());}
  return result;
 }
 function sign(text,sub,x,y,z,ry,wide=3.4){
@@ -75,6 +76,7 @@ export function cinematicStage(scene,camera,sun,hemi){
  const map=new THREE.CanvasTexture(c),positions=new Float32Array(160*3);for(let i=0;i<160;i++){positions[i*3]=rnd(-15,15);positions[i*3+1]=rnd(.12,5);positions[i*3+2]=rnd(-74,22);}
  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(positions,3));
  const haze=new THREE.Points(geo,new THREE.PointsMaterial({map,color:0xd4aa7d,size:2.4,transparent:true,opacity:.20,depthWrite:false,blending:THREE.NormalBlending}));scene.add(haze);
- const outdoor=new THREE.Color(0xb58a61),indoor=new THREE.Color(0x14272c);
- scene.onBeforeRender=()=>{const t=THREE.MathUtils.smoothstep(-camera.position.z,74,80);scene.fog.color.copy(outdoor).lerp(indoor,t);scene.fog.density=THREE.MathUtils.lerp(.015,.023,t);hemi.intensity=THREE.MathUtils.lerp(1.65,.46,t);sun.intensity=THREE.MathUtils.lerp(3.05,.28,t);haze.position.x=Math.sin(performance.now()*.00014)*1.2;};
+ groundDetail(scene);
+ const outdoor=new THREE.Color(wet?0x687e87:0xc0a37a),indoor=new THREE.Color(0x14272c);
+ scene.onBeforeRender=()=>{const t=THREE.MathUtils.smoothstep(-camera.position.z,74,80);scene.fog.color.copy(outdoor).lerp(indoor,t);scene.fog.density=THREE.MathUtils.lerp(wet?.022:.014,.023,t);hemi.intensity=THREE.MathUtils.lerp(wet?1.85:1.55,.70,t);sun.intensity=THREE.MathUtils.lerp(wet?1.7:3.6,.39,t);haze.position.x=Math.sin(performance.now()*.00014)*1.2;};
 }

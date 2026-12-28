@@ -1,0 +1,97 @@
+{
+  "version": "1",
+  "duration": 1,
+  "camera": {
+    "eye": [
+      0,
+      -9,
+      1.8
+    ],
+    "target": [
+      0,
+      20,
+      5
+    ],
+    "fov": 58
+  },
+  "light": {
+    "time": 18.8
+  },
+  "materials": {
+    "concrete": {
+      "made": {
+        "like": "concrete",
+        "stain": 0.8
+      },
+      "color": "#696b62"
+    }
+  },
+  "objects": {
+    "west-tower": {
+      "shape": "building",
+      "position": [
+        -20,
+        12,
+        0
+      ],
+      "width": 11,
+      "depth": 10,
+      "height": 21,
+      "seed": 2230,
+      "style": {
+        "like": "concrete",
+        "years": -42,
+        "rooms": []
+      },
+      "material": "concrete"
+    },
+    "east-tower": {
+      "shape": "building",
+      "position": [
+        21,
+        27,
+        0
+      ],
+      "width": 12,
+      "depth": 10,
+      "height": 24,
+      "seed": 2231,
+      "style": {
+        "like": "concrete",
+        "years": -36,
+        "rooms": []
+      },
+      "material": "concrete"
+    },
+    "flood-van": {
+      "shape": "car",
+      "position": [
+        -6.5,
+        7,
+        0.01
+      ],
+      "color": "#73786b",
+      "kind": "van",
+      "rotation": [
+        0,
+        0,
+        12
+      ]
+    },
+    "abandoned-car": {
+      "shape": "car",
+      "position": [
+        7.1,
+        24,
+        0.01
+      ],
+      "color": "#77695b",
+      "kind": "saloon",
+      "rotation": [
+        0,
+        0,
+        -16
+      ]
+    }
+  }
+}
