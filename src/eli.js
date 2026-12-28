@@ -161,6 +161,9 @@ export function createEli() {
       bend = Math.max(duck, reach),
       stride = pace * (1 - air) * (1 - reach);
     phase += dt * speed * (2.42 - run * 0.65) * (forward < 0 ? -1 : 1);
+    hips.position.x = .022 * stride * Math.cos(phase);
+    hips.rotation.y = -.085 * stride * Math.sin(phase);
+    head.rotation.y = .055 * Math.sin(t * 1.4) - .05 * stride * Math.sin(phase);
     hips.position.y =
       0.87 - 0.255 * bend + 0.043 * stride * Math.abs(Math.sin(phase));
     chest.rotation.x =

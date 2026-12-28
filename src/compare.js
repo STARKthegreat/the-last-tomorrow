@@ -1,16 +1,17 @@
+import {fieldKit} from './field-kit.js';
 import {batchEnvironment} from './cinematic-world.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-const names=['cinematic-street','vehicles','cinematic-lab','eli-character'];
+const names=['cinematic-street','vehicles','cinematic-lab'];
 export async function installComparison(scene,eli) {
   const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const files=await Promise.all(names.map(n=>loader.loadAsync('/comparison/'+n+'.glb')));
   // Ashen primitives use bottom-origin boxes/cylinders and radius-one spheres.
   // Convert their unit geometry to centered unit dimensions to match the design sizes.
   const normalized=new Map();
-  for(const f of [files[1],files[3]])f.scene.traverse(o=>{
+  for(const f of [files[1]])f.scene.traverse(o=>{
     if(!o.isMesh)return;
     if(!normalized.has(o.geometry)){
       const g=o.geometry.clone();g.computeBoundingBox();
@@ -32,17 +33,12 @@ export async function installComparison(scene,eli) {
   detail.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}if(o.isCamera||o.isLight)o.visible=false;});
   for(const [name,x] of [['flood-van',-10.8],['abandoned-car',11.8]]){const o=detail.scene.getObjectByName(name);if(o)o.position.x=x;}
   scene.add(detail.scene);
-  const actor=files[3].scene;actor.name='comparison-eli-character';
-  let meshCount=0;actor.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;meshCount++;}});
-  eli.add(actor);eli.updateMatrixWorld(true);
   const original=eli.children.find(o=>o.isSkinnedMesh);
-  const mapping=['Pelvis','Spine','Head','ThighL','ThighR','ShinL','ShinR','BootL','BootR','ShoulderL','ShoulderR','ElbowL','ElbowR','HandL','HandR'];
-  const bindings=mapping.map(name=>[eli.getObjectByName(name),actor.getObjectByName(name.toLowerCase())]);
-  if(bindings.some(([bone,group])=>!bone||!group))throw new Error('Character export is missing a joint group');
-  for(const [bone,group] of bindings)bone.attach(group);
-  original.material.visible=false;original.castShadow=false;eli.remove(actor);
-  files[3].count=meshCount;
-  return [...files,detail].map(f=>{let meshCount=0;f.scene.traverse(o=>{if(o.isMesh)meshCount++});return f.count??meshCount;});
+  fieldKit(eli,scene);
+  original.material.visible=false;original.castShadow=false;
+  let count=0;
+  eli.traverse(o=>{if(o.isMesh&&o!==original)count++});
+  return [...files,{scene:eli,count},detail].map(f=>{let meshCount=0;f.scene.traverse(o=>{if(o.isMesh)meshCount++});return f.count??meshCount;});
 }
 const shots=[
  {name:'01 / THE WASTELAND',eye:[1,3.4,11],end:[-1,2.5,1],look:[-9,3,-15]},

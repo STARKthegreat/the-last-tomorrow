@@ -3,6 +3,42 @@
 // No upstream film geometry or artwork is reused.
 const V concrete={105,112,108}, dirt={65,65,53}, rusted={115,65,37}, wetroad={46,55,59}, structural={59,68,72};
 void transit() {
+    // Storm horizon, staggered tower shells and unlit service floors.
+    rect(V{0,118,42},X*124.f,Z*75.f,V{145,176,185},LIT);
+    for(int i=0;i<24;i++){
+        float x=-48+i*4.f,y=82+22*rnd(i+14),h=11+40*rnd(i+97);
+        box(V{x,y,h*.5f},V{5,6,h},structural,WALL);
+        for(float z=3;z<h;z+=2.9f)box(V{x,y-3.1f,z},V{4.8,.22,1.35},wetroad,IRON);
+        cyl(V{x,y,h},V{x,y,h+6},.1,rusted,OXIDE,6);
+    }
+    for(int k=0;k<5;k++)for(int j=0;j<22;j++){
+        auto wire=[&](float t){return V{17.5f*t-8.75f,4+14.f*k+t*.6f,5.32f-(1.2f+.28f*k)*4*t*(1-t)};};
+        cyl(wire(j/22.f),wire((j+1)/22.f),.024f,wetroad,IRON,6);
+    }
+    for(int i=0;i<350;i++){
+        Place rubble(V{(i%2?1.f:-1.f)*(2.9f+6*rnd(i)),rnd(i+333)*43,.022},Z,tau*rnd(i+93));
+        float r=.04f+.44f*rnd(i+16);
+        box(O,V{r,r*.53f,r*.37f},i%3?concrete:rusted,WALL);
+    }
+    for(int n=0;n<2;n++){
+        Place wreck(V{n?5.7f:-5.f,n?27.f:9.f,-.17f},Z,n?.44f:-.39f);
+        V paint={145,63,25},black={19,24,25};
+        box(V{0,0,1.72},V{2.95,9,2.76},paint,OXIDE,.12);
+        box(V{0,0,3.1},V{3,9,.29},structural,IRON,.1);
+        for(int s:{-1,1}){
+            box(V{s*.69f,-4.52,2.14},V{1.31,.09,1.44},black,PAINT,.035);
+            cyl(V{s*.12f,-4.59,1.47},V{s*1.18f,-4.59,1.87},.028,structural,IRON,8);
+            box(V{s*1.1f,-4.56,1},V{.41,.13,.2},s<0?concrete:V{250,151,60},s<0?IRON:LIT,.03);
+            for(int j=0;j<7;j++)box(V{s*1.48f,j*1.23f-3.7f,2.2},V{.08,1.11,1.3},black,PAINT,.045);
+            for(int j:{-3,3}){
+                V p={s*1.42f,float(j),.59};
+                ring(p,X,.44,.18,black,MAT,32,10);
+                cyl(p,p+X*(s*.19f),.32,rusted,IRON,24);
+            }
+        }
+        for(int j=0;j<7;j++)box(V{0,-4.53,.71f+.08f*j},V{1.6,.1,.046},black,IRON);
+        box(V{0,-4.53,.49},V{3,.34,.21},structural,IRON,.05);
+    }
     rect(V{0,20,0}, X*9.f,Y*65.f,wetroad,FLOOR);
     for (int side : {-1,1}) {
         box(V{side*9.15f,20,.12f},V{.55,112,.24},concrete,WALL,.035f);
