@@ -5,6 +5,20 @@ const names=['street','vehicles','laboratory','eli-character'];
 export async function installComparison(scene,eli) {
   const loader=new GLTFLoader();
   const files=await Promise.all(names.map(n=>loader.loadAsync('/comparison/'+n+'.glb')));
+  // Ashen primitives use bottom-origin boxes/cylinders and radius-one spheres.
+  // Convert their unit geometry to centered unit dimensions to match the design sizes.
+  const normalized=new Map();
+  for(const f of files)f.scene.traverse(o=>{
+    if(!o.isMesh)return;
+    if(!normalized.has(o.geometry)){
+      const g=o.geometry.clone();g.computeBoundingBox();
+      const center=g.boundingBox.getCenter(new THREE.Vector3()),size=g.boundingBox.getSize(new THREE.Vector3());
+      g.translate(-center.x,-center.y,-center.z);
+      g.scale(1/Math.max(size.x,1e-6),1/Math.max(size.y,1e-6),1/Math.max(size.z,1e-6));
+      g.computeBoundingBox();g.computeBoundingSphere();normalized.set(o.geometry,g);
+    }
+    o.geometry=normalized.get(o.geometry);
+  });
   // Keep the existing physics, interaction targets and camera behaviour identical.
   for(let i=0;i<3;i++){
     const root=files[i].scene;root.name='comparison-'+names[i];
@@ -26,7 +40,7 @@ export async function installComparison(scene,eli) {
 const shots=[
  {name:'01 / THE WASTELAND',eye:[1,3.4,11],end:[-1,2.5,1],look:[-9,3,-15]},
  {name:'02 / ABANDONED TRANSIT',eye:[-2,3.1,-5],end:[-3,2.4,-17],look:[-10,1.5,-18]},
- {name:'03 / ELI',eye:[2.4,1.7,11.6],end:[-2,1.85,11.5],look:[0,1.15,9]},
+ {name:'03 / ELI',eye:[2.4,1.7,6.5],end:[-2,1.85,6.6],look:[0,1.15,9]},
  {name:'04 / TEMPORAL LABORATORY',eye:[0,2.25,-79],end:[0,1.85,-89],look:[0,2.6,-96]}
 ];
 const V=a=>new THREE.Vector3(...a);
