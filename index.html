@@ -25,7 +25,7 @@
       <button id="start" class="primary-btn">ENTER THE WASTELAND <span>↗</span></button>
       <div class="intro-foot">CHAPTER 01 — THE SIGNAL <span>EST. SURVIVAL TIME: EXPANDED CHAPTER</span></div>
     </div>
-    <div class="intro-bottom"><span>MOVE W A S D / ARROWS</span><span>LOOK MOUSE</span><span>INTERACT E</span><span>SPRINT SHIFT</span><span>CAMERA C</span></div>
+    <div class="intro-bottom"><span>MOVE W A S D / ARROWS</span><span>LOOK MOUSE</span><span>INTERACT E</span><span>SPRINT SHIFT</span><span>CAMERA C · CROUCH X</span></div>
   </section>
 
   <section id="briefing" class="screen hidden">
@@ -42,16 +42,16 @@
   <div id="hud" class="hidden">
     <div class="hud-top">
       <div class="brand"><span class="brand-mark">T</span><div>THE LAST TOMORROW<small>CHAPTER 01 / THE SIGNAL</small></div></div>
-      <div class="hud-right"><span class="weather">AIR QUALITY <b>CRITICAL</b></span><span class="clock">22:30 / 2230</span><button id="camera-toggle" class="camera-toggle">CAM: FIRST</button></div>
+      <div class="hud-right"><span class="weather">AIR QUALITY <b>CRITICAL</b></span><span class="clock">22:30 / 2230</span><button class="camera-toggle" id="duck">CROUCH</button><button id="camera-toggle" class="camera-toggle">CAM: FIRST</button></div>
     </div>
     <div class="objective"><span class="obj-label">CURRENT OBJECTIVE</span><strong id="objective">FOLLOW THE DISTRESS SIGNAL</strong><div class="obj-progress"><i id="progress"></i></div></div>
-    <div class="reticle"><i></i><b></b></div>
+    <div id="loot"></div><div class="reticle"><i></i><b></b></div>
     <div id="threat" class="threat hidden">DRONE SCAN DETECTED — BREAK LINE OF SIGHT</div>
     <div id="prompt" class="prompt hidden"><span>[ E ]</span> <b id="prompt-text">INTERACT</b></div>
     <div class="hud-bottom">
       <div class="inventory"><span class="inv-label">SALVAGE</span><div><b id="scrap">00</b><small>SCRAP</small></div><div><b id="cells">00</b><small>CELLS</small></div><div><b id="data">00</b><small>DATA</small></div></div>
       <div class="status"><span>SUIT INTEGRITY</span><div class="bar"><i id="suit-bar"></i></div><small>FILTER: FAILING</small></div>
-      <div class="hint">WASD / ARROWS MOVE&nbsp;&nbsp; / &nbsp;&nbsp;SHIFT SPRINT&nbsp;&nbsp; / &nbsp;&nbsp;E INTERACT&nbsp;&nbsp; / &nbsp;&nbsp;C CAMERA</div>
+      <div class="hint">WASD / ARROWS MOVE&nbsp;&nbsp; / &nbsp;&nbsp;SHIFT SPRINT&nbsp;&nbsp; / &nbsp;&nbsp;E INTERACT&nbsp;&nbsp; / &nbsp;&nbsp;C CAMERA · X CROUCH</div>
     </div>
   </div>
 
