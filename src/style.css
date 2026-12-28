@@ -26,3 +26,9 @@ h1,h2{font:800 clamp(64px,10vw,142px)/.82 'Barlow Condensed',sans-serif;letter-s
 
 .threat{position:absolute;top:calc(50% + 34px);left:50%;transform:translateX(-50%);padding:8px 12px;border:1px solid #e34f4380;background:#230d0dcc;color:#ff8074;font:9px 'DM Mono',monospace;letter-spacing:.12em;white-space:nowrap;animation:threatPulse .8s infinite alternate}
 @keyframes threatPulse{from{opacity:.65}to{opacity:1}}
+#loot{position:absolute;bottom:19%;left:50%;transform:translateX(-50%);opacity:0;background:#09171ee0;color:#ffcc80;padding:12px 17px;font:12px monospace;white-space:nowrap}
+#hud{text-shadow:0 1px 4px #000}
+.hud-right,.hint,.status{padding:10px;background:#0b1114ba;color:#eee}
+.hud-right{align-items:center}
+@media(pointer:fine){#mobile-controls{display:none}}
+@media(pointer:coarse){#mobile-controls{display:flex}.hud-right{gap:4px}.weather,.clock{display:none}}

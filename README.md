@@ -1,11 +1,31 @@
 # THE LAST TOMORROW — Chapter One
 
-A browser-first, first-person sci-fi survival adventure. Built as a playable vertical slice with Three.js + Vite.
+A browser survival adventure set in 2230. Play in first person or press **C** to follow Eli.
+
+## V5 • Eli
+
+Eli uses an original Three.js skinned mesh, with a bone hierarchy for the torso, head, arms, legs and boots. Movement speed drives his stride. The character turns toward salvage and bends to retrieve it. Press **X** to crouch or stand. Crouching lowers the camera and Rapier capsule, slows movement and reduces drone detection range. The follow camera shortens when there is a solid obstacle behind Eli.
+
+The checkpoint now spans the street. Find the beacon, salvage, three cells, four data fragments and the card in the yard before restoring the relay. Suit failure keeps your supplies. Saves still last only for the current session.
+
+## Browser regression and screenshots
+
+Use Node 22.12+ and Python 3.10+ with Chromium. From the project root run
+
+```sh
+npm ci
+npm run build
+python -m pip install playwright
+python -m playwright install chromium
+python tests/gameplay.py
+```
+
+The test builds a temporary copy with a fixed-step clock and positions the player at points of interest. It exercises movement, switching cameras, crouching, jumping, salvage, gate collision on both sides of the unlock, puzzle reset and completion. It writes gameplay captures to `screenshots/`. Set `CHROMIUM` for a local browser executable or `SKIP_SHOTS=1` for a faster run. The test does not time a continuous human playthrough. Older build notes below describe earlier versions.
 
 ## Run locally
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
