@@ -1,3 +1,5 @@
+import {airPass,updateWeather,flood} from './weather.js';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import * as THREE from 'three';
 import {Reflector} from 'three/addons/objects/Reflector.js';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
@@ -6,7 +8,7 @@ import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
 export const wet=true;
-const S=256;
+const S=512;
 let seed=2230;
 const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
 function texture(channels,linear=false) {
@@ -32,7 +34,7 @@ export function surfacePBR(m,asphalt=false){
  if(!m?.isMeshStandardMaterial||m.emissiveIntensity>.9&&m.emissive?.getHex())return;
  const source=asphalt?road:stone;
  // User-authored GLTF textures stay intact; use detailed maps only on untextured material.
- if(!m.map||m.map.isCanvasTexture)m.map=source.map;
+ if(!m.map)m.map=source.map;
  if(!m.normalMap){m.normalMap=source.normalMap;m.normalScale.set(asphalt?.31:.56,asphalt?.31:.56)}
  if(!m.roughnessMap)m.roughnessMap=source.roughnessMap;
  if(!m.aoMap){m.aoMap=source.aoMap;m.aoMapIntensity=.6;}
@@ -58,17 +60,26 @@ export function groundDetail(scene){
  if(wet){
   // A reduced-resolution true planar reflection for standing floodwater; kept at road edge.
   const shape=new THREE.Shape();for(let i=0;i<=80;i++){let a=i*Math.PI*2/80,q=1+.13*Math.sin(5*a)+.07*Math.cos(9*a);i?shape.lineTo(1.5*q*Math.cos(a),8*q*Math.sin(a)):shape.moveTo(1.5*q*Math.cos(a),8*q*Math.sin(a))}
-  const refl=new Reflector(new THREE.ShapeGeometry(shape,48),{color:0x657b80,textureWidth:384,textureHeight:256,clipBias:.005});refl.rotation.x=-Math.PI/2;refl.position.set(5.7,.097,-10);scene.add(refl);
+  const pools=[];
+  for(const [x,z,w,h] of [[5.7,-10,1,1],[-4,3,1.45,.64],[2.9,5,1.15,.31],[-2,-22,1.3,.45],[4,-46,1.2,.74]]){
+   pools.push(new THREE.ShapeGeometry(shape,48).scale(w,h,1).translate(x,-z,0));
+  }
+  const refl=new Reflector(mergeGeometries(pools),{color:0x657b80,textureWidth:384,textureHeight:256,clipBias:.005});refl.rotation.x=-Math.PI/2;refl.position.y=.095;flood(refl);scene.add(refl);
  }
  // Scattered stones with instancing and out-of-route placement. Dry scene gets many more.
  const n=wet?180:480,geo=new THREE.IcosahedronGeometry(1,0),mat=new THREE.MeshStandardMaterial({color:wet?0x656968:0x82715e,roughness:.93});const mesh=new THREE.InstancedMesh(geo,mat,n),o=new THREE.Object3D();
  for(let i=0;i<n;i++){const side=i%2?1:-1,x=side*(6.5+random()*7),z=10-random()*88,s=.055+Math.pow(random(),2)*.44;o.position.set(x,s*.23,z);o.rotation.set(random()*2,random()*5,random()*3);o.scale.set(s,s*.42,s*(.6+random()));o.updateMatrix();mesh.setMatrixAt(i,o.matrix);mesh.setColorAt(i,new THREE.Color(wet?0x606565:0xb9a184).multiplyScalar(.55+random()*.65));}mesh.receiveShadow=true;scene.add(mesh);
 }
 export function createPipeline(renderer,scene,camera){
- const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,camera));
+ const size=renderer.getDrawingBufferSize(new THREE.Vector2());
+ const target=new THREE.WebGLRenderTarget(size.x,size.y,{type:THREE.HalfFloatType,depthTexture:new THREE.DepthTexture(size.x,size.y)});
+ const composer=new EffectComposer(renderer,target);
+ composer.setSize(innerWidth,innerHeight);
+ composer.addPass(new RenderPass(scene,camera));
  // AO is toggled on desktop high quality; avoid expensive passes on low-end/mobile.
  const high=!matchMedia('(pointer: coarse)').matches&&new URLSearchParams(location.search).get('quality')==='high';
+ composer.addPass(airPass(camera,wet,high?14:matchMedia("(pointer: coarse)").matches?4:8));
  if(high){const ao=new GTAOPass(scene,camera,innerWidth,innerHeight);ao.blendIntensity=.65;ao.updateGtaoMaterial({radius:1.4,distanceExponent:1.8,thickness:1.2,scale:1});composer.addPass(ao)}
- const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),wet?.38:.22,.44,1.05);composer.addPass(bloom);composer.addPass(new OutputPass());
- return {render:()=>composer.render(),resize:()=>{composer.setPixelRatio(Math.min(devicePixelRatio,1.5));composer.setSize(innerWidth,innerHeight)}};
+ const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),wet?.34:.24,.4,.96);composer.addPass(bloom);composer.addPass(new OutputPass());
+ return {render:()=>{updateWeather();composer.render()},resize:()=>{composer.setPixelRatio(Math.min(devicePixelRatio,1.5));composer.setSize(innerWidth,innerHeight)}};
 }

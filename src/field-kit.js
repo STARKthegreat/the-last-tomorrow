@@ -1,3 +1,4 @@
+import {fibres} from './weather.js';
 import {wet} from './realism.js';
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -9,6 +10,7 @@ export function fieldKit(eli,scene){
  const fabric=color=>new T.MeshStandardMaterial({color,roughness:.88});
  const shell=fabric(0x395353), pants=fabric(0x393834), web=fabric(0x211f1c),
  canvas=fabric(0x825739), trim=fabric(0xc98b46), steel=fabric(0x777769);
+ fibres(shell,wet);
  steel.metalness=.72;steel.roughness=.38;
  const glass=new T.MeshPhysicalMaterial({color:0x102224,clearcoat:1,roughness:.13});
  const light=new T.MeshStandardMaterial({emissive:0x79efe3,emissiveIntensity:1.4});

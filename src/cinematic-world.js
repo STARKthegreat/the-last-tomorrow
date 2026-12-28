@@ -61,7 +61,7 @@ export function cinematicStage(scene,camera,sun,hemi){
  scene.add(sign('EDEN RESEARCH','RESTRICTED  /  AUTHORIZED PERSONNEL',0,5.65,-75.4,0,6));
  scene.add(sign('TEMPORAL CORE','PROJECT EDEN  /  2230',0,3.9,-98.28,0,4.4));
  // Industrial emergency lights; retain the original interactable positions.
- const lamp=new THREE.MeshBasicMaterial({color:0x7be2dc,toneMapped:false});
+ const lamp=new THREE.MeshBasicMaterial({color:new THREE.Color(0x7be2dc).multiplyScalar(3.2)});
  for(let i=0;i<6;i++){
   const z=-79-i*3.5;const o=new THREE.Mesh(new THREE.BoxGeometry(3.2,.045,.075),lamp);o.position.set(0,4.24,z);scene.add(o);
   if(i%2===0){const light=new THREE.PointLight(i===0?0xf9b374:0x74e4ed,10,10,1.65);light.position.set(0,3.7,z);scene.add(light);}
@@ -78,5 +78,5 @@ export function cinematicStage(scene,camera,sun,hemi){
  const haze=new THREE.Points(geo,new THREE.PointsMaterial({map,color:0xd4aa7d,size:2.4,transparent:true,opacity:.20,depthWrite:false,blending:THREE.NormalBlending}));scene.add(haze);
  groundDetail(scene);
  const outdoor=new THREE.Color(wet?0x687e87:0xc0a37a),indoor=new THREE.Color(0x14272c);
- scene.onBeforeRender=()=>{const t=THREE.MathUtils.smoothstep(-camera.position.z,74,80);scene.fog.color.copy(outdoor).lerp(indoor,t);scene.fog.density=THREE.MathUtils.lerp(wet?.022:.014,.023,t);hemi.intensity=THREE.MathUtils.lerp(wet?1.85:1.55,.70,t);sun.intensity=THREE.MathUtils.lerp(wet?1.7:3.6,.39,t);haze.position.x=Math.sin(performance.now()*.00014)*1.2;};
+ scene.onBeforeRender=()=>{const t=THREE.MathUtils.smoothstep(-camera.position.z,74,80);scene.fog.color.copy(outdoor).lerp(indoor,t);scene.fog.density=THREE.MathUtils.lerp(wet?.018:.011,.023,t);hemi.intensity=THREE.MathUtils.lerp(wet?1.85:1.55,.70,t);sun.intensity=THREE.MathUtils.lerp(wet?1.7:3.6,.39,t);haze.position.x=Math.sin(performance.now()*.00014)*1.2;};
 }
