@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0c1115" />
   <meta name="description" content="THE LAST TOMORROW — a sci-fi survival adventure set on a dying Earth in 2230. Play as Eli in first or third person." />
-  <title>THE LAST TOMORROW — Chapter One</title>
+  <title>THE LAST TOMORROW — Blender comparison</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -22,8 +22,8 @@
       <h1>THE LAST<br><em>TOMORROW</em></h1>
       <p class="intro-sub">One boy. One dying planet. One chance to change everything.</p>
       <p class="intro-body">The air is poison. The oceans have swallowed the coast. The last corporations have retreated behind their walls. You are Eli — a scavenger born after the end. Tonight, a voice from beneath the ruins will change everything.</p>
-      <button id="start" class="primary-btn">ENTER THE WASTELAND <span>↗</span></button>
-      <div class="intro-foot">CHAPTER 01 — THE SIGNAL <span>EST. SURVIVAL TIME: EXPANDED CHAPTER</span></div>
+      <div style="font:600 13px DM Mono,monospace;color:#f3ac76;margin:12px 0;letter-spacing:1.5px">BLENDER ASSET COMPARISON</div><button id="start" class="primary-btn" disabled>ENTER THE WASTELAND <span>↗</span></button>
+      <button id="tour-start" class="text-btn" disabled style="display:block;margin-top:14px">WATCH 20-SECOND CINEMATIC TOUR →</button><div class="intro-foot">CHAPTER 01 — THE SIGNAL <span>EST. SURVIVAL TIME: EXPANDED CHAPTER</span></div>
     </div>
     <div class="intro-bottom"><span>MOVE W A S D / ARROWS</span><span>LOOK MOUSE</span><span>INTERACT E</span><span>SPRINT SHIFT</span><span>CAMERA C · CROUCH X</span></div>
   </section>
@@ -77,7 +77,7 @@
     <button id="mobile-interact">USE</button>
     <button id="mobile-run">RUN</button>
   </div>
-  <div id="error" class="error hidden"></div>
+  <div id="comparison-tour" class="hidden" style="position:fixed;z-index:60;inset:auto 24px 24px 24px;display:flex;align-items:center;justify-content:space-between;background:#101616d9;padding:16px;color:#fff"><span id="tour-label"></span><button class="text-btn" id="tour-exit">BACK TO GAME</button></div><div id="error" class="error hidden"></div>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>

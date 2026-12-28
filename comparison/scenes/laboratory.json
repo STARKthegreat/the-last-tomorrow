@@ -1,0 +1,1632 @@
+{
+  "version": "1",
+  "duration": 3,
+  "camera": {
+    "eye": [
+      0,
+      80,
+      2.2
+    ],
+    "target": [
+      0,
+      95,
+      2.7
+    ],
+    "fov": 56
+  },
+  "light": {
+    "direction": [
+      -0.6,
+      -0.5,
+      0.75
+    ],
+    "power": 2.4,
+    "ambient": 0.6,
+    "color": [
+      0.65,
+      0.87,
+      1
+    ],
+    "horizon": [
+      0.2,
+      0.29,
+      0.34
+    ],
+    "zenith": [
+      0.13,
+      0.24,
+      0.29
+    ],
+    "fog": 0.012
+  },
+  "materials": {
+    "concrete": {
+      "color": "#817565",
+      "roughness": 0.94,
+      "metallic": 0
+    },
+    "darkconcrete": {
+      "color": "#464a47",
+      "roughness": 0.93,
+      "metallic": 0
+    },
+    "rust": {
+      "color": "#884f36",
+      "roughness": 0.72,
+      "metallic": 0.45
+    },
+    "oxidized": {
+      "color": "#493c32",
+      "roughness": 0.87,
+      "metallic": 0.25
+    },
+    "steel": {
+      "color": "#4a6063",
+      "roughness": 0.44,
+      "metallic": 0.75
+    },
+    "trim": {
+      "color": "#b0a38a",
+      "roughness": 0.64,
+      "metallic": 0.4
+    },
+    "glass": {
+      "color": "#223a40",
+      "roughness": 0.22,
+      "metallic": 0.35
+    },
+    "rubber": {
+      "color": "#181c1d",
+      "roughness": 0.88,
+      "metallic": 0
+    },
+    "paint": {
+      "color": "#7c837a",
+      "roughness": 0.68,
+      "metallic": 0.4
+    },
+    "warning": {
+      "color": "#ce8740",
+      "roughness": 0.65,
+      "metallic": 0.2
+    },
+    "cyan": {
+      "color": "#73e4e0",
+      "roughness": 0.25,
+      "metallic": 0.35,
+      "emission": 0.7
+    },
+    "black": {
+      "color": "#222a2b",
+      "roughness": 0.81,
+      "metallic": 0
+    },
+    "coat": {
+      "color": "#397e79",
+      "roughness": 0.78,
+      "metallic": 0
+    },
+    "skin": {
+      "color": "#81513a",
+      "roughness": 0.82,
+      "metallic": 0
+    },
+    "leather": {
+      "color": "#78513b",
+      "roughness": 0.86,
+      "metallic": 0
+    },
+    "hair": {
+      "color": "#25201d",
+      "roughness": 0.9,
+      "metallic": 0
+    },
+    "road": {
+      "color": "#403b34",
+      "roughness": 0.97,
+      "metallic": 0
+    }
+  },
+  "objects": {
+    "rack_l": {
+      "position": [
+        -6.0,
+        90,
+        0
+      ],
+      "objects": {
+        "panel0": {
+          "shape": "box",
+          "material": "steel",
+          "position": [
+            0,
+            -7.0,
+            1.65
+          ],
+          "scale": [
+            0.45,
+            2.5,
+            3.3
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "display0": {
+          "shape": "box",
+          "material": "glass",
+          "position": [
+            0.27,
+            -7.0,
+            2.2
+          ],
+          "scale": [
+            0.12,
+            1.7,
+            0.65
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "light0_0": {
+          "shape": "box",
+          "material": "cyan",
+          "position": [
+            0.36,
+            -7.5,
+            2.22
+          ],
+          "scale": [
+            0.06,
+            0.24,
+            0.11
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "light0_1": {
+          "shape": "box",
+          "material": "cyan",
+          "position": [
+            0.36,
+            -7.0,
+            2.22
+          ],
+          "scale": [
+            0.06,
+            0.24,
+            0.11
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "light0_2": {
+          "shape": "box",
+          "material": "cyan",
+          "position": [
+            0.36,
+            -6.5,
+            2.22
+          ],
+          "scale": [
+            0.06,
+            0.24,
+            0.11
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "panel1": {
+          "shape": "box",
+          "material": "steel",
+          "position": [
+            0,
+            -3.6,
+            1.65
+          ],
+          "scale": [
+            0.45,
+            2.5,
+            3.3
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "display1": {
+          "shape": "box",
+          "material": "glass",
+          "position": [
+            0.27,
+            -3.6,
+            2.2
+          ],
+          "scale": [
+            0.12,
+            1.7,
+            0.65
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "light1_0": {
+          "shape": "box",
+          "material": "cyan",
+          "position": [
+            0.36,
+            -4.1,
+            2.22
+          ],
+          "scale": [
+            0.06,
+            0.24,
+            0.11
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "light1_1": {
+          "shape": "box",
+          "material": "cyan",
+          "position": [
+            0.36,
+            -3.5999999999999996,
+            2.22
+          ],
+          "scale": [
+            0.06,
+            0.24,
+            0.11
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "light1_2": {
+          "shape": "box",
+          "material": "cyan",
+          "position": [
+            0.36,
+            -3.0999999999999996,
+            2.22
+          ],
+          "scale": [
+            0.06,
+            0.24,
+            0.11
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "panel2": {
+          "shape": "box",
+          "material": "steel",
+          "position": [
+            0,
+            -0.20000000000000018,
+            1.65
+          ],
+          "scale": [
+            0.45,
+            2.5,
+            3.3
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "display2": {
+          "shape": "box",
+          "material": "glass",
+          "position": [
+            0.27,
+            -0.20000000000000018,
+            2.2
+          ],
+          "scale": [
+            0.12,
+            1.7,
+            0.65
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "light2_0": {
+          "shape": "box",
+          "material": "cyan",
+          "position": [
+            0.36,
+            -0.7000000000000002,
+            2.22
+          ],
+          "scale": [
+            0.06,
+            0.24,
+            0.11
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "light2_1": {
+          "shape": "box",
+          "material": "cyan",
+          "position": [
+            0.36,
+            -0.20000000000000018,
+            2.22
+          ],
+          "scale": [
+            0.06,
+            0.24,
+            0.11
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "light2_2": {
+          "shape": "box",
+          "material": "cyan",
+          "position": [
+            0.36,
+            0.2999999999999998,
+            2.22
+          ],
+          "scale": [
+            0.06,
+            0.24,
+            0.11
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "panel3": {
+          "shape": "box",
+          "material": "steel",
+          "position": [
+            0,
+            3.1999999999999993,
+            1.65
+          ],
+          "scale": [
+            0.45,
+            2.5,
+            3.3
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "display3": {
+          "shape": "box",
+          "material": "glass",
+          "position": [
+            0.27,
+            3.1999999999999993,
+            2.2
+          ],
+          "scale": [
+            0.12,
+            1.7,
+            0.65
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "light3_0": {
+          "shape": "box",
+          "material": "cyan",
+          "position": [
+            0.36,
+            2.6999999999999993,
+            2.22
+          ],
+          "scale": [
+            0.06,
+            0.24,
+            0.11
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "light3_1": {
+          "shape": "box",
+          "material": "cyan",
+          "position": [
+            0.36,
+            3.1999999999999993,
+            2.22
+          ],
+          "scale": [
+            0.06,
+            0.24,
+            0.11
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "light3_2": {
+          "shape": "box",
+          "material": "cyan",
+          "position": [
+            0.36,
+            3.6999999999999993,
+            2.22
+          ],
+          "scale": [
+            0.06,
+            0.24,
+            0.11
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "panel4": {
+          "shape": "box",
+          "material": "steel",
+          "position": [
+            0,
+            6.6,
+            1.65
+          ],
+          "scale": [
+            0.45,
+            2.5,
+            3.3
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "display4": {
+          "shape": "box",
+          "material": "glass",
+          "position": [
+            0.27,
+            6.6,
+            2.2
+          ],
+          "scale": [
+            0.12,
+            1.7,
+            0.65
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "light4_0": {
+          "shape": "box",
+          "material": "cyan",
+          "position": [
+            0.36,
+            6.1,
+            2.22
+          ],
+          "scale": [
+            0.06,
+            0.24,
+            0.11
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "light4_1": {
+          "shape": "box",
+          "material": "cyan",
+          "position": [
+            0.36,
+            6.6,
+            2.22
+          ],
+          "scale": [
+            0.06,
+            0.24,
+            0.11
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "light4_2": {
+          "shape": "box",
+          "material": "cyan",
+          "position": [
+            0.36,
+            7.1,
+            2.22
+          ],
+          "scale": [
+            0.06,
+            0.24,
+            0.11
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "pipe0": {
+          "shape": "cylinder",
+          "material": "rust",
+          "position": [
+            0,
+            -0.45,
+            3.6
+          ],
+          "scale": [
+            0.13,
+            0.13,
+            17
+          ],
+          "rotation": [
+            90,
+            0,
+            0
+          ]
+        },
+        "pipe1": {
+          "shape": "cylinder",
+          "material": "rust",
+          "position": [
+            0,
+            -0.45,
+            3.7600000000000002
+          ],
+          "scale": [
+            0.13,
+            0.13,
+            17
+          ],
+          "rotation": [
+            90,
+            0,
+            0
+          ]
+        },
+        "pipe2": {
+          "shape": "cylinder",
+          "material": "rust",
+          "position": [
+            0,
+            -0.45,
+            3.92
+          ],
+          "scale": [
+            0.13,
+            0.13,
+            17
+          ],
+          "rotation": [
+            90,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "rack_r": {
+      "position": [
+        6.0,
+        90,
+        0
+      ],
+      "objects": {
+        "panel0": {
+          "shape": "box",
+          "material": "steel",
+          "position": [
+            0,
+            -7.0,
+            1.65
+          ],
+          "scale": [
+            0.45,
+            2.5,
+            3.3
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "display0": {
+          "shape": "box",
+          "material": "glass",
+          "position": [
+            -0.27,
+            -7.0,
+            2.2
+          ],
+          "scale": [
+            0.12,
+            1.7,
+            0.65
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "light0_0": {
+          "shape": "box",
+          "material": "cyan",
+          "position": [
+            -0.36,
+            -7.5,
+            2.22
+          ],
+          "scale": [
+            0.06,
+            0.24,
+            0.11
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "light0_1": {
+          "shape": "box",
+          "material": "cyan",
+          "position": [
+            -0.36,
+            -7.0,
+            2.22
+          ],
+          "scale": [
+            0.06,
+            0.24,
+            0.11
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "light0_2": {
+          "shape": "box",
+          "material": "cyan",
+          "position": [
+            -0.36,
+            -6.5,
+            2.22
+          ],
+          "scale": [
+            0.06,
+            0.24,
+            0.11
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "panel1": {
+          "shape": "box",
+          "material": "steel",
+          "position": [
+            0,
+            -3.6,
+            1.65
+          ],
+          "scale": [
+            0.45,
+            2.5,
+            3.3
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "display1": {
+          "shape": "box",
+          "material": "glass",
+          "position": [
+            -0.27,
+            -3.6,
+            2.2
+          ],
+          "scale": [
+            0.12,
+            1.7,
+            0.65
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "light1_0": {
+          "shape": "box",
+          "material": "cyan",
+          "position": [
+            -0.36,
+            -4.1,
+            2.22
+          ],
+          "scale": [
+            0.06,
+            0.24,
+            0.11
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "light1_1": {
+          "shape": "box",
+          "material": "cyan",
+          "position": [
+            -0.36,
+            -3.5999999999999996,
+            2.22
+          ],
+          "scale": [
+            0.06,
+            0.24,
+            0.11
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "light1_2": {
+          "shape": "box",
+          "material": "cyan",
+          "position": [
+            -0.36,
+            -3.0999999999999996,
+            2.22
+          ],
+          "scale": [
+            0.06,
+            0.24,
+            0.11
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "panel2": {
+          "shape": "box",
+          "material": "steel",
+          "position": [
+            0,
+            -0.20000000000000018,
+            1.65
+          ],
+          "scale": [
+            0.45,
+            2.5,
+            3.3
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "display2": {
+          "shape": "box",
+          "material": "glass",
+          "position": [
+            -0.27,
+            -0.20000000000000018,
+            2.2
+          ],
+          "scale": [
+            0.12,
+            1.7,
+            0.65
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "light2_0": {
+          "shape": "box",
+          "material": "cyan",
+          "position": [
+            -0.36,
+            -0.7000000000000002,
+            2.22
+          ],
+          "scale": [
+            0.06,
+            0.24,
+            0.11
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "light2_1": {
+          "shape": "box",
+          "material": "cyan",
+          "position": [
+            -0.36,
+            -0.20000000000000018,
+            2.22
+          ],
+          "scale": [
+            0.06,
+            0.24,
+            0.11
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "light2_2": {
+          "shape": "box",
+          "material": "cyan",
+          "position": [
+            -0.36,
+            0.2999999999999998,
+            2.22
+          ],
+          "scale": [
+            0.06,
+            0.24,
+            0.11
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "panel3": {
+          "shape": "box",
+          "material": "steel",
+          "position": [
+            0,
+            3.1999999999999993,
+            1.65
+          ],
+          "scale": [
+            0.45,
+            2.5,
+            3.3
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "display3": {
+          "shape": "box",
+          "material": "glass",
+          "position": [
+            -0.27,
+            3.1999999999999993,
+            2.2
+          ],
+          "scale": [
+            0.12,
+            1.7,
+            0.65
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "light3_0": {
+          "shape": "box",
+          "material": "cyan",
+          "position": [
+            -0.36,
+            2.6999999999999993,
+            2.22
+          ],
+          "scale": [
+            0.06,
+            0.24,
+            0.11
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "light3_1": {
+          "shape": "box",
+          "material": "cyan",
+          "position": [
+            -0.36,
+            3.1999999999999993,
+            2.22
+          ],
+          "scale": [
+            0.06,
+            0.24,
+            0.11
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "light3_2": {
+          "shape": "box",
+          "material": "cyan",
+          "position": [
+            -0.36,
+            3.6999999999999993,
+            2.22
+          ],
+          "scale": [
+            0.06,
+            0.24,
+            0.11
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "panel4": {
+          "shape": "box",
+          "material": "steel",
+          "position": [
+            0,
+            6.6,
+            1.65
+          ],
+          "scale": [
+            0.45,
+            2.5,
+            3.3
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "display4": {
+          "shape": "box",
+          "material": "glass",
+          "position": [
+            -0.27,
+            6.6,
+            2.2
+          ],
+          "scale": [
+            0.12,
+            1.7,
+            0.65
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "light4_0": {
+          "shape": "box",
+          "material": "cyan",
+          "position": [
+            -0.36,
+            6.1,
+            2.22
+          ],
+          "scale": [
+            0.06,
+            0.24,
+            0.11
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "light4_1": {
+          "shape": "box",
+          "material": "cyan",
+          "position": [
+            -0.36,
+            6.6,
+            2.22
+          ],
+          "scale": [
+            0.06,
+            0.24,
+            0.11
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "light4_2": {
+          "shape": "box",
+          "material": "cyan",
+          "position": [
+            -0.36,
+            7.1,
+            2.22
+          ],
+          "scale": [
+            0.06,
+            0.24,
+            0.11
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "pipe0": {
+          "shape": "cylinder",
+          "material": "rust",
+          "position": [
+            0,
+            -0.45,
+            3.6
+          ],
+          "scale": [
+            0.13,
+            0.13,
+            17
+          ],
+          "rotation": [
+            90,
+            0,
+            0
+          ]
+        },
+        "pipe1": {
+          "shape": "cylinder",
+          "material": "rust",
+          "position": [
+            0,
+            -0.45,
+            3.7600000000000002
+          ],
+          "scale": [
+            0.13,
+            0.13,
+            17
+          ],
+          "rotation": [
+            90,
+            0,
+            0
+          ]
+        },
+        "pipe2": {
+          "shape": "cylinder",
+          "material": "rust",
+          "position": [
+            0,
+            -0.45,
+            3.92
+          ],
+          "scale": [
+            0.13,
+            0.13,
+            17
+          ],
+          "rotation": [
+            90,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "capacitor0": {
+      "shape": "box",
+      "material": "steel",
+      "position": [
+        2.65,
+        95.94,
+        2.8
+      ],
+      "scale": [
+        0.48,
+        0.65,
+        0.48
+      ],
+      "rotation": [
+        0,
+        -0.0,
+        0
+      ]
+    },
+    "caplight0": {
+      "shape": "box",
+      "material": "cyan",
+      "position": [
+        2.65,
+        95.54,
+        2.8
+      ],
+      "scale": [
+        0.23,
+        0.085,
+        0.2
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "capacitor1": {
+      "shape": "box",
+      "material": "steel",
+      "position": [
+        1.3250000000000002,
+        95.94,
+        5.094967320028762
+      ],
+      "scale": [
+        0.48,
+        0.65,
+        0.48
+      ],
+      "rotation": [
+        0,
+        -59.99999999999999,
+        0
+      ]
+    },
+    "caplight1": {
+      "shape": "box",
+      "material": "cyan",
+      "position": [
+        1.3250000000000002,
+        95.54,
+        5.094967320028762
+      ],
+      "scale": [
+        0.23,
+        0.085,
+        0.2
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "capacitor2": {
+      "shape": "box",
+      "material": "steel",
+      "position": [
+        -1.3249999999999993,
+        95.94,
+        5.094967320028762
+      ],
+      "scale": [
+        0.48,
+        0.65,
+        0.48
+      ],
+      "rotation": [
+        0,
+        -119.99999999999999,
+        0
+      ]
+    },
+    "caplight2": {
+      "shape": "box",
+      "material": "cyan",
+      "position": [
+        -1.3249999999999993,
+        95.54,
+        5.094967320028762
+      ],
+      "scale": [
+        0.23,
+        0.085,
+        0.2
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "capacitor3": {
+      "shape": "box",
+      "material": "steel",
+      "position": [
+        -2.65,
+        95.94,
+        2.8000000000000003
+      ],
+      "scale": [
+        0.48,
+        0.65,
+        0.48
+      ],
+      "rotation": [
+        0,
+        -180.0,
+        0
+      ]
+    },
+    "caplight3": {
+      "shape": "box",
+      "material": "cyan",
+      "position": [
+        -2.65,
+        95.54,
+        2.8000000000000003
+      ],
+      "scale": [
+        0.23,
+        0.085,
+        0.2
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "capacitor4": {
+      "shape": "box",
+      "material": "steel",
+      "position": [
+        -1.325000000000001,
+        95.94,
+        0.5050326799712384
+      ],
+      "scale": [
+        0.48,
+        0.65,
+        0.48
+      ],
+      "rotation": [
+        0,
+        -239.99999999999997,
+        0
+      ]
+    },
+    "caplight4": {
+      "shape": "box",
+      "material": "cyan",
+      "position": [
+        -1.325000000000001,
+        95.54,
+        0.5050326799712384
+      ],
+      "scale": [
+        0.23,
+        0.085,
+        0.2
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "capacitor5": {
+      "shape": "box",
+      "material": "steel",
+      "position": [
+        1.3250000000000002,
+        95.94,
+        0.5050326799712375
+      ],
+      "scale": [
+        0.48,
+        0.65,
+        0.48
+      ],
+      "rotation": [
+        0,
+        -300.0,
+        0
+      ]
+    },
+    "caplight5": {
+      "shape": "box",
+      "material": "cyan",
+      "position": [
+        1.3250000000000002,
+        95.54,
+        0.5050326799712375
+      ],
+      "scale": [
+        0.23,
+        0.085,
+        0.2
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "foundationm1": {
+      "shape": "box",
+      "material": "darkconcrete",
+      "position": [
+        -2.1,
+        96.35,
+        0.45
+      ],
+      "scale": [
+        1.4,
+        2,
+        0.9
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "foundation1": {
+      "shape": "box",
+      "material": "darkconcrete",
+      "position": [
+        2.1,
+        96.35,
+        0.45
+      ],
+      "scale": [
+        1.4,
+        2,
+        0.9
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "consoleface": {
+      "shape": "box",
+      "material": "glass",
+      "position": [
+        0,
+        89.32,
+        1.05
+      ],
+      "scale": [
+        2.4,
+        0.12,
+        0.53
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "consoleled0": {
+      "shape": "box",
+      "material": "cyan",
+      "position": [
+        -0.95,
+        89.23,
+        1.04
+      ],
+      "scale": [
+        0.18,
+        0.04,
+        0.1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "consoleled1": {
+      "shape": "box",
+      "material": "cyan",
+      "position": [
+        -0.6399999999999999,
+        89.23,
+        1.04
+      ],
+      "scale": [
+        0.18,
+        0.04,
+        0.1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "consoleled2": {
+      "shape": "box",
+      "material": "cyan",
+      "position": [
+        -0.32999999999999996,
+        89.23,
+        1.04
+      ],
+      "scale": [
+        0.18,
+        0.04,
+        0.1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "consoleled3": {
+      "shape": "box",
+      "material": "cyan",
+      "position": [
+        -0.020000000000000018,
+        89.23,
+        1.04
+      ],
+      "scale": [
+        0.18,
+        0.04,
+        0.1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "consoleled4": {
+      "shape": "box",
+      "material": "cyan",
+      "position": [
+        0.29000000000000004,
+        89.23,
+        1.04
+      ],
+      "scale": [
+        0.18,
+        0.04,
+        0.1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "consoleled5": {
+      "shape": "box",
+      "material": "cyan",
+      "position": [
+        0.6000000000000001,
+        89.23,
+        1.04
+      ],
+      "scale": [
+        0.18,
+        0.04,
+        0.1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "consoleled6": {
+      "shape": "box",
+      "material": "cyan",
+      "position": [
+        0.9099999999999999,
+        89.23,
+        1.04
+      ],
+      "scale": [
+        0.18,
+        0.04,
+        0.1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

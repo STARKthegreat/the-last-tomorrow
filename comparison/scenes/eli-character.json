@@ -1,0 +1,1559 @@
+{
+  "version": "1",
+  "duration": 3,
+  "camera": {
+    "eye": [
+      2.5,
+      -3.25,
+      1.65
+    ],
+    "target": [
+      0,
+      0,
+      0.94
+    ],
+    "fov": 34
+  },
+  "light": {
+    "direction": [
+      -0.6,
+      -0.5,
+      0.75
+    ],
+    "power": 2.4,
+    "ambient": 0.6,
+    "color": [
+      1,
+      0.81,
+      0.62
+    ],
+    "horizon": [
+      0.76,
+      0.49,
+      0.31
+    ],
+    "zenith": [
+      0.13,
+      0.24,
+      0.29
+    ],
+    "fog": 0.012
+  },
+  "materials": {
+    "concrete": {
+      "color": "#817565",
+      "roughness": 0.94,
+      "metallic": 0
+    },
+    "darkconcrete": {
+      "color": "#464a47",
+      "roughness": 0.93,
+      "metallic": 0
+    },
+    "rust": {
+      "color": "#884f36",
+      "roughness": 0.72,
+      "metallic": 0.45
+    },
+    "oxidized": {
+      "color": "#493c32",
+      "roughness": 0.87,
+      "metallic": 0.25
+    },
+    "steel": {
+      "color": "#4a6063",
+      "roughness": 0.44,
+      "metallic": 0.75
+    },
+    "trim": {
+      "color": "#b0a38a",
+      "roughness": 0.64,
+      "metallic": 0.4
+    },
+    "glass": {
+      "color": "#223a40",
+      "roughness": 0.22,
+      "metallic": 0.35
+    },
+    "rubber": {
+      "color": "#181c1d",
+      "roughness": 0.88,
+      "metallic": 0
+    },
+    "paint": {
+      "color": "#7c837a",
+      "roughness": 0.68,
+      "metallic": 0.4
+    },
+    "warning": {
+      "color": "#ce8740",
+      "roughness": 0.65,
+      "metallic": 0.2
+    },
+    "cyan": {
+      "color": "#73e4e0",
+      "roughness": 0.25,
+      "metallic": 0.35,
+      "emission": 0.7
+    },
+    "black": {
+      "color": "#222a2b",
+      "roughness": 0.81,
+      "metallic": 0
+    },
+    "coat": {
+      "color": "#397e79",
+      "roughness": 0.78,
+      "metallic": 0
+    },
+    "skin": {
+      "color": "#81513a",
+      "roughness": 0.82,
+      "metallic": 0
+    },
+    "leather": {
+      "color": "#78513b",
+      "roughness": 0.86,
+      "metallic": 0
+    },
+    "hair": {
+      "color": "#25201d",
+      "roughness": 0.9,
+      "metallic": 0
+    },
+    "road": {
+      "color": "#403b34",
+      "roughness": 0.97,
+      "metallic": 0
+    }
+  },
+  "objects": {
+    "pelvis": {
+      "position": [
+        0,
+        0,
+        0.87
+      ],
+      "objects": {
+        "hips": {
+          "shape": "sphere",
+          "material": "black",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.43,
+            0.3,
+            0.32
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "spine": {
+      "position": [
+        0,
+        0,
+        0.96
+      ],
+      "objects": {
+        "jacket": {
+          "shape": "sphere",
+          "material": "coat",
+          "position": [
+            0,
+            0,
+            0.23
+          ],
+          "scale": [
+            0.48,
+            0.31,
+            0.55
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "belt": {
+          "shape": "box",
+          "material": "leather",
+          "position": [
+            0,
+            0,
+            0.04
+          ],
+          "scale": [
+            0.45,
+            0.31,
+            0.075
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "buckle": {
+          "shape": "box",
+          "material": "warning",
+          "position": [
+            0,
+            0.175,
+            0.04
+          ],
+          "scale": [
+            0.09,
+            0.035,
+            0.06
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "neck": {
+          "shape": "cylinder",
+          "material": "skin",
+          "position": [
+            0,
+            0,
+            0.48
+          ],
+          "scale": [
+            0.17,
+            0.17,
+            0.17
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "scarf": {
+          "shape": "sphere",
+          "material": "rust",
+          "position": [
+            0,
+            0,
+            0.44
+          ],
+          "scale": [
+            0.48,
+            0.43,
+            0.16
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "harness0": {
+          "shape": "box",
+          "material": "leather",
+          "position": [
+            -0.16,
+            0.16,
+            0.24
+          ],
+          "scale": [
+            0.055,
+            0.045,
+            0.43
+          ],
+          "rotation": [
+            0,
+            0,
+            -8
+          ]
+        },
+        "harness1": {
+          "shape": "box",
+          "material": "leather",
+          "position": [
+            0.16,
+            0.16,
+            0.24
+          ],
+          "scale": [
+            0.055,
+            0.045,
+            0.43
+          ],
+          "rotation": [
+            0,
+            0,
+            8
+          ]
+        },
+        "pack_pack": {
+          "shape": "box",
+          "material": "leather",
+          "position": [
+            0,
+            -0.33,
+            0.2
+          ],
+          "scale": [
+            0.44,
+            0.2,
+            0.43
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "pack_frame": {
+          "shape": "box",
+          "material": "steel",
+          "position": [
+            0,
+            -0.43,
+            0.2
+          ],
+          "scale": [
+            0.47,
+            0.055,
+            0.47
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "pack_lid": {
+          "shape": "box",
+          "material": "coat",
+          "position": [
+            0,
+            -0.47,
+            0.36
+          ],
+          "scale": [
+            0.45,
+            0.1,
+            0.14
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "pack_case": {
+          "shape": "box",
+          "material": "oxidized",
+          "position": [
+            0,
+            -0.46,
+            0.15
+          ],
+          "scale": [
+            0.37,
+            0.13,
+            0.26
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "pack_strap0": {
+          "shape": "box",
+          "material": "trim",
+          "position": [
+            -0.145,
+            -0.55,
+            0.19
+          ],
+          "scale": [
+            0.045,
+            0.04,
+            0.38
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "pack_buckle0": {
+          "shape": "box",
+          "material": "warning",
+          "position": [
+            -0.145,
+            -0.58,
+            0.28
+          ],
+          "scale": [
+            0.064,
+            0.025,
+            0.047
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "pack_canister0": {
+          "shape": "cylinder",
+          "material": "steel",
+          "position": [
+            -0.145,
+            -0.355,
+            -0.02
+          ],
+          "scale": [
+            0.12,
+            0.12,
+            0.19
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "pack_strap1": {
+          "shape": "box",
+          "material": "trim",
+          "position": [
+            0.145,
+            -0.55,
+            0.19
+          ],
+          "scale": [
+            0.045,
+            0.04,
+            0.38
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "pack_buckle1": {
+          "shape": "box",
+          "material": "warning",
+          "position": [
+            0.145,
+            -0.58,
+            0.28
+          ],
+          "scale": [
+            0.064,
+            0.025,
+            0.047
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "pack_canister1": {
+          "shape": "cylinder",
+          "material": "steel",
+          "position": [
+            0.145,
+            -0.355,
+            -0.02
+          ],
+          "scale": [
+            0.12,
+            0.12,
+            0.19
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "pack_screen": {
+          "shape": "box",
+          "material": "glass",
+          "position": [
+            0,
+            -0.55,
+            0.12
+          ],
+          "scale": [
+            0.17,
+            0.04,
+            0.085
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "pack_charge": {
+          "shape": "box",
+          "material": "cyan",
+          "position": [
+            0,
+            -0.58,
+            0.12
+          ],
+          "scale": [
+            0.124,
+            0.025,
+            0.023
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "pack_antenna": {
+          "shape": "cylinder",
+          "material": "steel",
+          "position": [
+            -0.19,
+            -0.4,
+            0.56
+          ],
+          "scale": [
+            0.023,
+            0.023,
+            0.35
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "head": {
+      "position": [
+        0,
+        0,
+        1.55
+      ],
+      "objects": {
+        "face": {
+          "shape": "sphere",
+          "material": "skin",
+          "position": [
+            0,
+            0.022,
+            0.005
+          ],
+          "scale": [
+            0.295,
+            0.31,
+            0.38
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "hair": {
+          "shape": "sphere",
+          "material": "hair",
+          "position": [
+            0,
+            -0.005,
+            0.106
+          ],
+          "scale": [
+            0.315,
+            0.31,
+            0.24
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "curl0": {
+          "shape": "sphere",
+          "material": "hair",
+          "position": [
+            0.0,
+            0.0,
+            0.18
+          ],
+          "scale": [
+            0.1,
+            0.1,
+            0.093
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "curl1": {
+          "shape": "sphere",
+          "material": "hair",
+          "position": [
+            -0.024479731459572395,
+            0.02242378382433605,
+            0.17541666666666667
+          ],
+          "scale": [
+            0.1,
+            0.1,
+            0.093
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "curl2": {
+          "shape": "sphere",
+          "material": "hair",
+          "position": [
+            0.004107950696745183,
+            -0.046768487336451,
+            0.17083333333333334
+          ],
+          "scale": [
+            0.1,
+            0.1,
+            0.093
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "curl3": {
+          "shape": "sphere",
+          "material": "hair",
+          "position": [
+            0.03498020058560468,
+            0.04563590217132628,
+            0.16624999999999998
+          ],
+          "scale": [
+            0.1,
+            0.1,
+            0.093
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "curl4": {
+          "shape": "sphere",
+          "material": "hair",
+          "position": [
+            -0.06537862684020689,
+            -0.011574475617595555,
+            0.16166666666666665
+          ],
+          "scale": [
+            0.1,
+            0.1,
+            0.093
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "curl5": {
+          "shape": "sphere",
+          "material": "hair",
+          "position": [
+            0.0626411196353744,
+            -0.03983097786263071,
+            0.15708333333333332
+          ],
+          "scale": [
+            0.1,
+            0.1,
+            0.093
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "curl6": {
+          "shape": "sphere",
+          "material": "hair",
+          "position": [
+            -0.02112764066160123,
+            0.07852466364190461,
+            0.1525
+          ],
+          "scale": [
+            0.1,
+            0.1,
+            0.093
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "curl7": {
+          "shape": "sphere",
+          "material": "hair",
+          "position": [
+            -0.0404626445422764,
+            -0.07795740971824759,
+            0.14791666666666667
+          ],
+          "scale": [
+            0.1,
+            0.1,
+            0.093
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "curl8": {
+          "shape": "sphere",
+          "material": "hair",
+          "position": [
+            0.08819007320881109,
+            0.03223627853973238,
+            0.1433333333333333
+          ],
+          "scale": [
+            0.1,
+            0.1,
+            0.093
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "curl9": {
+          "shape": "sphere",
+          "material": "hair",
+          "position": [
+            -0.09207084484809153,
+            0.03796985026252614,
+            0.13874999999999998
+          ],
+          "scale": [
+            0.1,
+            0.1,
+            0.093
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "curl10": {
+          "shape": "sphere",
+          "material": "hair",
+          "position": [
+            0.044530378724902675,
+            -0.09506775848809139,
+            0.13416666666666666
+          ],
+          "scale": [
+            0.1,
+            0.1,
+            0.093
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "curl11": {
+          "shape": "sphere",
+          "material": "hair",
+          "position": [
+            0.03290989017057049,
+            0.10507071806943956,
+            0.12958333333333333
+          ],
+          "scale": [
+            0.1,
+            0.1,
+            0.093
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "ear0": {
+          "shape": "sphere",
+          "material": "skin",
+          "position": [
+            -0.145,
+            0.005,
+            0.013
+          ],
+          "scale": [
+            0.055,
+            0.05,
+            0.09
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "ear1": {
+          "shape": "sphere",
+          "material": "skin",
+          "position": [
+            0.145,
+            0.005,
+            0.013
+          ],
+          "scale": [
+            0.055,
+            0.05,
+            0.09
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "goggleframe": {
+          "shape": "box",
+          "material": "black",
+          "position": [
+            0,
+            0.16,
+            0.025
+          ],
+          "scale": [
+            0.285,
+            0.08,
+            0.085
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "lens0": {
+          "shape": "box",
+          "material": "glass",
+          "position": [
+            -0.065,
+            0.21,
+            0.026
+          ],
+          "scale": [
+            0.112,
+            0.027,
+            0.055
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "lens1": {
+          "shape": "box",
+          "material": "glass",
+          "position": [
+            0.065,
+            0.21,
+            0.026
+          ],
+          "scale": [
+            0.112,
+            0.027,
+            0.055
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "respirator": {
+          "shape": "sphere",
+          "material": "black",
+          "position": [
+            0,
+            0.16,
+            -0.075
+          ],
+          "scale": [
+            0.22,
+            0.17,
+            0.145
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "filter": {
+          "shape": "cylinder",
+          "material": "steel",
+          "position": [
+            0,
+            0.231,
+            -0.078
+          ],
+          "scale": [
+            0.11,
+            0.11,
+            0.06
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "thighl": {
+      "position": [
+        -0.112,
+        0,
+        0.854
+      ],
+      "objects": {
+        "leg": {
+          "shape": "sphere",
+          "material": "black",
+          "position": [
+            0,
+            0,
+            -0.166
+          ],
+          "scale": [
+            0.22,
+            0.21,
+            0.39
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "pocket": {
+          "shape": "box",
+          "material": "leather",
+          "position": [
+            -0.1,
+            0,
+            -0.14
+          ],
+          "scale": [
+            0.1,
+            0.17,
+            0.16
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "shinl": {
+      "position": [
+        -0.112,
+        0,
+        0.469
+      ],
+      "objects": {
+        "leg": {
+          "shape": "sphere",
+          "material": "black",
+          "position": [
+            0,
+            0,
+            -0.16
+          ],
+          "scale": [
+            0.18,
+            0.17,
+            0.37
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "knee": {
+          "shape": "box",
+          "material": "steel",
+          "position": [
+            0,
+            0.08,
+            -0.02
+          ],
+          "scale": [
+            0.155,
+            0.085,
+            0.15
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "cuff": {
+          "shape": "cylinder",
+          "material": "leather",
+          "position": [
+            0,
+            0,
+            -0.287
+          ],
+          "scale": [
+            0.17,
+            0.17,
+            0.13
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "bootl": {
+      "position": [
+        -0.112,
+        0,
+        0.099
+      ],
+      "objects": {
+        "boot": {
+          "shape": "box",
+          "material": "leather",
+          "position": [
+            0,
+            0.05,
+            -0.02
+          ],
+          "scale": [
+            0.18,
+            0.29,
+            0.135
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "sole": {
+          "shape": "box",
+          "material": "rubber",
+          "position": [
+            0,
+            0.05,
+            -0.079
+          ],
+          "scale": [
+            0.19,
+            0.31,
+            0.045
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "shoulderl": {
+      "position": [
+        -0.253,
+        0,
+        1.332
+      ],
+      "objects": {
+        "shoulder": {
+          "shape": "sphere",
+          "material": "coat",
+          "position": [
+            0,
+            0,
+            -0.03
+          ],
+          "scale": [
+            0.23,
+            0.23,
+            0.24
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "arm": {
+          "shape": "sphere",
+          "material": "coat",
+          "position": [
+            0,
+            0,
+            -0.155
+          ],
+          "scale": [
+            0.18,
+            0.18,
+            0.28
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "band": {
+          "shape": "cylinder",
+          "material": "warning",
+          "position": [
+            0,
+            0,
+            -0.16
+          ],
+          "scale": [
+            0.195,
+            0.195,
+            0.05
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "elbowl": {
+      "position": [
+        -0.253,
+        0,
+        1.045
+      ],
+      "objects": {
+        "sleeve": {
+          "shape": "sphere",
+          "material": "coat",
+          "position": [
+            0,
+            0,
+            -0.1
+          ],
+          "scale": [
+            0.17,
+            0.17,
+            0.27
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "cuff": {
+          "shape": "cylinder",
+          "material": "leather",
+          "position": [
+            0,
+            0,
+            -0.215
+          ],
+          "scale": [
+            0.15,
+            0.15,
+            0.08
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "handl": {
+      "position": [
+        -0.253,
+        0,
+        0.792
+      ],
+      "objects": {
+        "glove": {
+          "shape": "sphere",
+          "material": "black",
+          "position": [
+            0,
+            0,
+            -0.038
+          ],
+          "scale": [
+            0.136,
+            0.15,
+            0.19
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "thighr": {
+      "position": [
+        0.112,
+        0,
+        0.854
+      ],
+      "objects": {
+        "leg": {
+          "shape": "sphere",
+          "material": "black",
+          "position": [
+            0,
+            0,
+            -0.166
+          ],
+          "scale": [
+            0.22,
+            0.21,
+            0.39
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "pocket": {
+          "shape": "box",
+          "material": "leather",
+          "position": [
+            0.1,
+            0,
+            -0.14
+          ],
+          "scale": [
+            0.1,
+            0.17,
+            0.16
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "shinr": {
+      "position": [
+        0.112,
+        0,
+        0.469
+      ],
+      "objects": {
+        "leg": {
+          "shape": "sphere",
+          "material": "black",
+          "position": [
+            0,
+            0,
+            -0.16
+          ],
+          "scale": [
+            0.18,
+            0.17,
+            0.37
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "knee": {
+          "shape": "box",
+          "material": "steel",
+          "position": [
+            0,
+            0.08,
+            -0.02
+          ],
+          "scale": [
+            0.155,
+            0.085,
+            0.15
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "cuff": {
+          "shape": "cylinder",
+          "material": "leather",
+          "position": [
+            0,
+            0,
+            -0.287
+          ],
+          "scale": [
+            0.17,
+            0.17,
+            0.13
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "bootr": {
+      "position": [
+        0.112,
+        0,
+        0.099
+      ],
+      "objects": {
+        "boot": {
+          "shape": "box",
+          "material": "leather",
+          "position": [
+            0,
+            0.05,
+            -0.02
+          ],
+          "scale": [
+            0.18,
+            0.29,
+            0.135
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "sole": {
+          "shape": "box",
+          "material": "rubber",
+          "position": [
+            0,
+            0.05,
+            -0.079
+          ],
+          "scale": [
+            0.19,
+            0.31,
+            0.045
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "shoulderr": {
+      "position": [
+        0.253,
+        0,
+        1.332
+      ],
+      "objects": {
+        "shoulder": {
+          "shape": "sphere",
+          "material": "coat",
+          "position": [
+            0,
+            0,
+            -0.03
+          ],
+          "scale": [
+            0.23,
+            0.23,
+            0.24
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "arm": {
+          "shape": "sphere",
+          "material": "coat",
+          "position": [
+            0,
+            0,
+            -0.155
+          ],
+          "scale": [
+            0.18,
+            0.18,
+            0.28
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "band": {
+          "shape": "cylinder",
+          "material": "warning",
+          "position": [
+            0,
+            0,
+            -0.16
+          ],
+          "scale": [
+            0.195,
+            0.195,
+            0.05
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "elbowr": {
+      "position": [
+        0.253,
+        0,
+        1.045
+      ],
+      "objects": {
+        "sleeve": {
+          "shape": "sphere",
+          "material": "coat",
+          "position": [
+            0,
+            0,
+            -0.1
+          ],
+          "scale": [
+            0.17,
+            0.17,
+            0.27
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "cuff": {
+          "shape": "cylinder",
+          "material": "leather",
+          "position": [
+            0,
+            0,
+            -0.215
+          ],
+          "scale": [
+            0.15,
+            0.15,
+            0.08
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "handr": {
+      "position": [
+        0.253,
+        0,
+        0.792
+      ],
+      "objects": {
+        "glove": {
+          "shape": "sphere",
+          "material": "black",
+          "position": [
+            0,
+            0,
+            -0.038
+          ],
+          "scale": [
+            0.136,
+            0.15,
+            0.19
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

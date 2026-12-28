@@ -12,6 +12,7 @@ import os
 temp = tempfile.TemporaryDirectory()
 work = Path(temp.name)
 shutil.copytree('src',work/'src')
+shutil.copytree('public',work/'public')
 for path in ('index.html','package.json'):
     shutil.copy(path,work)
 (work/'node_modules').symlink_to(Path('node_modules').resolve(),target_is_directory=True)
@@ -31,7 +32,8 @@ p.on('console',lambda m:print('LOG',m.text[:480]) if m.type=='error' else None)
 p.route('https://**',lambda r:r.fulfill(status=200,body='',content_type='text/css'))
 p.goto('http://127.0.0.1:%d/'%server.server_port,wait_until='domcontentloaded')
 p.set_default_timeout(60000)
-p.wait_for_selector('canvas')
+p.wait_for_selector('body[data-comparison-ready]')
+assert all(int(i)>0 for i in p.locator('body').get_attribute('data-comparison-ready').split(','))
 for i in ['start','begin','continue']:p.locator('#'+i).evaluate('e=>e.click()')
 ev=p.evaluate
 key=p.keyboard.press
