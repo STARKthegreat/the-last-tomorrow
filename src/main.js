@@ -1,3 +1,4 @@
+import {installComparison,setupComparisonTour} from './compare.js';
 import {createEli} from './eli.js';
 
 import * as THREE from 'three';
@@ -5,7 +6,7 @@ import RAPIER from '@dimforge/rapier3d-compat';
 
 const mount = document.querySelector('#game');
 const errorBox = document.querySelector('#error');
-let renderer, scene, camera, clock, controls;
+let renderer, scene, camera, clock, controls, tour;
 let physicsWorld, characterBody, characterCollider, characterController, gateCollider;
 let started = false, ended = false, dialogueOpen = false;
 let yaw = 0, pitch = 0, velocityY = 0, onGround = true;
@@ -29,6 +30,11 @@ async function boot(){
     characterController.enableSnapToGround(.22);
     init();
     initPhysics();
+    const meshes=await installComparison(scene,eliAvatar);
+    document.body.dataset.comparisonReady=meshes.join(",");
+    tour=setupComparisonTour(camera,eliAvatar,updateCameraPose);
+    document.getElementById("start").disabled=false;
+    document.getElementById("tour-start").disabled=false;
     animate();
   } catch(e){showError('Unable to initialise the 3D scene: '+e.message);console.error(e)}
 }
@@ -153,11 +159,7 @@ function buildWorld(){
   // Broken pylons, scrap, concrete chunks.
   for(let i=0;i<70;i++){const x=rng(-16,16),z=rng(-75,30);if(Math.abs(x)<9&&z<10&&z>-55)continue;
     const o=box(x,rng(.2,.8),z,rng(.3,2),rng(.3,1.5),rng(.3,2),mat([0x49423a,0x6c5742,0x343b3a][i%3]),rng(0,3));}
-  // Wrecked bus on left.
-  box(-10,1.35,-18,5.4,2.6,12,mat(0x66513d),.12);solidBounds.push({x:-10,z:-18,hx:3.1,hz:6.4});box(-10,2.05,-18,5.42,1.05,11.8,mat(0x263033),.12);
-  for(let z=-22;z<-13;z+=3)box(-12.72,1.7,z,.05,1.1,.05,mat(0x8b8d7b));
-  for(let z of [-22,-14])for(let x of [-12,-8])cylinder(x,.5,z,.65,.65,.3,mat(0x1a1c1c),12).rotation.x=Math.PI/2;
-  for(let i=0;i<8;i++)box(-10,2,-11.94-i*1.5,5.48,1.12,.12,mat(0x876444),.12);
+  solidBounds.push({x:-10,z:-18,hx:3.1,hz:6.4});
   for(let z=-67;z<15;z+=15){
     for(const x of [-8.2,8.2]){
       cylinder(x,3,z,.044,.097,6,mat(0x29292a));
@@ -201,9 +203,7 @@ function buildWorld(){
   addInteractable('nodeB',new THREE.Vector3(5,.9,-92),'SYNCHRONISE OBSERVATION NODE','node',0,'');
   addInteractable('nodeC',new THREE.Vector3(0,.9,-98),'SYNCHRONISE TEMPORAL CORE','node',0,'');
   // Expanded transit yard and research checkpoint: side routes reward exploration.
-  box(13,1.2,-47,5,2.4,9,mat(0x51473c),-.18);solidBounds.push({x:13,z:-47,hx:2.8,hz:4.8});
-  box(13,2,-47,4.8,.9,4.2,mat(0x202a2b),-.18);
-  for(const z of [-51,-43])for(const x of [11,15])cylinder(x,.45,z,.52,.52,.24,mat(0x171a1a),12).rotation.x=Math.PI/2;
+  solidBounds.push({x:13,z:-47,hx:2.8,hz:4.8});
   box(-9.25,2.5,-76,12.5,5,.9,mat(0x353b3b));
   box(9.25,2.5,-76,12.5,5,.9,mat(0x353b3b));
   box(0,4.8,-76,11,1.1,.9,mat(0x353b3b));
@@ -386,6 +386,7 @@ function setupJoystick(){
 function animate(){
  requestAnimationFrame(animate);if(!renderer)return;const dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;
  if(started&&!dialogueOpen&&!ended){updateMovement(dt);updatePatrols(dt,t);}
+ if(tour?.()){renderer.render(scene,camera);return;}
  updateTargets(t);
  renderer.render(scene,camera);
 }
