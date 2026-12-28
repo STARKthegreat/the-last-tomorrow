@@ -1,7 +1,8 @@
+import {batchEnvironment} from './cinematic-world.js';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-const names=['street','vehicles','laboratory','eli-character'];
+const names=['cinematic-street','vehicles','cinematic-lab','eli-character'];
 export async function installComparison(scene,eli) {
   const loader=new GLTFLoader();
   const files=await Promise.all(names.map(n=>loader.loadAsync('/comparison/'+n+'.glb')));
@@ -9,7 +10,7 @@ export async function installComparison(scene,eli) {
   for(let i=0;i<3;i++){
     const root=files[i].scene;root.name='comparison-'+names[i];
     root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}if(o.isCamera||o.isLight)o.visible=false;});
-    scene.add(root);
+    scene.add(batchEnvironment(root));
   }
   const actor=files[3].scene;actor.name='comparison-eli-character';
   let meshCount=0;actor.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;meshCount++;}});
