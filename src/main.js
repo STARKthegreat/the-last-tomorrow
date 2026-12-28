@@ -1,3 +1,4 @@
+import {atmosphere,createPipeline,wet} from './realism.js';
 import {cinematicStage} from './cinematic-world.js';
 import {installComparison,setupComparisonTour} from './compare.js';
 import {createEli} from './eli.js';
@@ -7,7 +8,7 @@ import RAPIER from '@dimforge/rapier3d-compat';
 
 const mount = document.querySelector('#game');
 const errorBox = document.querySelector('#error');
-let renderer, scene, camera, clock, controls, tour;
+let renderer, scene, camera, clock, controls, tour, pipeline;
 let physicsWorld, characterBody, characterCollider, characterController, gateCollider;
 let started = false, ended = false, dialogueOpen = false;
 let yaw = 0, pitch = 0, velocityY = 0, onGround = true;
@@ -62,13 +63,14 @@ function init(){
   renderer.shadowMap.enabled=true;
   renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure=1.18;
+  renderer.toneMappingExposure=wet?1.10:1.24;
   mount.appendChild(renderer.domElement);
   clock = new THREE.Clock();
-  const hemi=new THREE.HemisphereLight(0xffe2bf,0x657782,1.65);scene.add(hemi);
-  const sun = new THREE.DirectionalLight(0xffc18a,3.2);sun.position.set(-32,29,-65);sun.target.position.set(0,0,-36);scene.add(sun.target);Object.assign(sun.shadow.camera,{left:-55,right:55,top:55,bottom:-55});sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.035;sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);scene.add(sun);
+  const hemi=new THREE.HemisphereLight(wet?0xc5d7e5:0xffdfb5,wet?0x3b5353:0x78624c,1.65);scene.add(hemi);
+  const sun = new THREE.DirectionalLight(wet?0xbccfe2:0xffc18a,3.2);sun.position.set(-32,29,-65);sun.target.position.set(0,0,-36);scene.add(sun.target);Object.assign(sun.shadow.camera,{left:-55,right:55,top:55,bottom:-55});sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.035;sun.shadow.radius=3;sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);scene.add(sun);
   buildWorld();
   cinematicStage(scene,camera,sun,hemi);
+  atmosphere(scene,camera,renderer);pipeline=createPipeline(renderer,scene,camera);
   eliAvatar=createEli();scene.add(eliAvatar);updateCameraPose();
   window.addEventListener('resize',resize);
   document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.repeat)return;if(e.code==='KeyX')keys.low=!keys.low;if(e.code==='KeyE'){if(dialogueOpen)nextDialogue();else interact();}if(e.code==='KeyC'&&!e.repeat)toggleCamera();});
@@ -138,7 +140,7 @@ function buildWorld(){
     vertexShader:'varying vec3 v; void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader:`varying vec3 v; void main(){
       vec3 d=normalize(v);float a=distance(d,normalize(vec3(.19,.25,-1.)));
-      gl_FragColor=vec4(mix(vec3(.69,.40,.21),vec3(.085,.15,.20),smoothstep(.02,.8,d.y))+vec3(1.,.62,.28)*(.024/(a+.014)+1.65*(1.-smoothstep(.034,.039,a))),1.);
+      gl_FragColor=vec4(mix(vec3(.82,.57,.32),vec3(.20,.31,.39),smoothstep(.02,.8,d.y))+vec3(1.,.86,.68)*(.038/(a+.014)+1.4*(1.-smoothstep(.032,.039,a))),1.);
       #include <colorspace_fragment>
     }`
   }));
@@ -243,7 +245,7 @@ function createPatrolDrone(x,z,phase){
   patrolDrones.push({mesh:drone,light,x,z,phase,alert:false});
 }
 function addInteractable(id,pos,label,type,amount,text){const geometry=type==='node'?new THREE.BoxGeometry(1.15,1.35,.65):new THREE.BoxGeometry(.75,.75,.75);const o=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({color:type==='cells'?0x4ba5b5:type==='data'?0x9a6cbb:type==='key'?0xd8b35c:type==='relay'||type==='node'?0x5fcbd5:0xb37c48,emissive:type==='cells'?0x123b44:type==='relay'||type==='node'?0x12414a:0x24150c,roughness:.35,metalness:.4}));o.position.copy(pos);o.position.y+=.45;o.castShadow=true;scene.add(o);interactables.push({id,pos:pos.clone(),mesh:o,label,type,amount,text,active:true});}
-function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);}
+function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);pipeline?.resize();}
 function showDialogue(speaker,text){dialogueOpen=true;$('speaker').textContent=speaker;$('dialogue-text').textContent=text;$('dialogue').classList.remove('hidden');document.exitPointerLock?.();}
 const lines=[];
 function nextDialogue(){if(world.partsFound===3)return finishChapter();if(lines.length){const l=lines.shift();$('speaker').textContent=l[0];$('dialogue-text').textContent=l[1];return;}dialogueOpen=false;$('dialogue').classList.add('hidden');if(started)captureMouse();}
@@ -388,7 +390,7 @@ function setupJoystick(){
 function animate(){
  requestAnimationFrame(animate);if(!renderer)return;const dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;
  if(started&&!dialogueOpen&&!ended){updateMovement(dt);updatePatrols(dt,t);}
- if(tour?.()){renderer.render(scene,camera);return;}
+ if(tour?.()){pipeline.render();return;}
  updateTargets(t);
- renderer.render(scene,camera);
+ pipeline.render();
 }
