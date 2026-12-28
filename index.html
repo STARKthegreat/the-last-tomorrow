@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0c1115" />
+  <meta name="description" content="THE LAST TOMORROW — a first-person sci-fi survival adventure set on a dying Earth in 2230." />
+  <title>THE LAST TOMORROW — Chapter One</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="game"></div>
+  <div id="vignette"></div>
+  <div id="grain"></div>
+  <section id="intro" class="screen">
+    <div class="intro-top"><span class="eyebrow">A FIRST-PERSON / THIRD-PERSON SCI-FI ADVENTURE</span><span class="year">2230 / EARTH</span></div>
+    <div class="intro-copy">
+      <div class="kicker"><i></i> THE WORLD ENDED. THE STORY DIDN'T.</div>
+      <h1>THE LAST<br><em>TOMORROW</em></h1>
+      <p class="intro-sub">One boy. One dying planet. One chance to change everything.</p>
+      <p class="intro-body">The air is poison. The oceans have swallowed the coast. The last corporations have retreated behind their walls. You are Eli — a scavenger born after the end. Tonight, a voice from beneath the ruins will change everything.</p>
+      <button id="start" class="primary-btn">ENTER THE WASTELAND <span>↗</span></button>
+      <div class="intro-foot">CHAPTER 01 — THE SIGNAL <span>EST. SURVIVAL TIME: EXPANDED CHAPTER</span></div>
+    </div>
+    <div class="intro-bottom"><span>MOVE W A S D / ARROWS</span><span>LOOK MOUSE</span><span>INTERACT E</span><span>SPRINT SHIFT</span><span>CAMERA C</span></div>
+  </section>
+
+  <section id="briefing" class="screen hidden">
+    <div class="brief-card">
+      <div class="kicker"><i></i> FIELD LOG / 2230.08.19</div>
+      <h2>THE LAST<br><em>SCAVENGER</em></h2>
+      <p>Another day beneath the orange sky. Your water filter is failing, and the settlement's generator has gone quiet. Then your receiver catches a signal from the old research district — a place everyone says is cursed.</p>
+      <p class="quote">“...if anyone can hear this... the machine is real. They shut us down because they know what it can do...”</p>
+      <p class="brief-small">OBJECTIVE: FOLLOW THE SIGNAL. SEARCH THE RUINS. FIND THE SOURCE.</p>
+      <button id="begin" class="primary-btn">BEGIN CHAPTER ONE <span>↗</span></button>
+    </div>
+  </section>
+
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="brand"><span class="brand-mark">T</span><div>THE LAST TOMORROW<small>CHAPTER 01 / THE SIGNAL</small></div></div>
+      <div class="hud-right"><span class="weather">AIR QUALITY <b>CRITICAL</b></span><span class="clock">22:30 / 2230</span><button id="camera-toggle" class="camera-toggle">CAM: FIRST</button></div>
+    </div>
+    <div class="objective"><span class="obj-label">CURRENT OBJECTIVE</span><strong id="objective">FOLLOW THE DISTRESS SIGNAL</strong><div class="obj-progress"><i id="progress"></i></div></div>
+    <div class="reticle"><i></i><b></b></div>
+    <div id="threat" class="threat hidden">DRONE SCAN DETECTED — BREAK LINE OF SIGHT</div>
+    <div id="prompt" class="prompt hidden"><span>[ E ]</span> <b id="prompt-text">INTERACT</b></div>
+    <div class="hud-bottom">
+      <div class="inventory"><span class="inv-label">SALVAGE</span><div><b id="scrap">00</b><small>SCRAP</small></div><div><b id="cells">00</b><small>CELLS</small></div><div><b id="data">00</b><small>DATA</small></div></div>
+      <div class="status"><span>SUIT INTEGRITY</span><div class="bar"><i id="suit-bar"></i></div><small>FILTER: FAILING</small></div>
+      <div class="hint">WASD / ARROWS MOVE&nbsp;&nbsp; / &nbsp;&nbsp;SHIFT SPRINT&nbsp;&nbsp; / &nbsp;&nbsp;E INTERACT&nbsp;&nbsp; / &nbsp;&nbsp;C CAMERA</div>
+    </div>
+  </div>
+
+  <div id="dialogue" class="dialogue hidden">
+    <div class="speaker" id="speaker">UNKNOWN TRANSMISSION</div>
+    <p id="dialogue-text"></p>
+    <button id="continue" class="text-btn">CONTINUE <span>→</span></button>
+  </div>
+
+  <div id="chapter-end" class="screen hidden">
+    <div class="end-card">
+      <div class="kicker"><i></i> CHAPTER COMPLETE</div>
+      <h2>THE MAN<br><em>UNDERGROUND</em></h2>
+      <p>You found the signal. You found the professor. But the truth buried beneath the city is bigger than either of you.</p>
+      <div class="end-stats"><div><b id="final-scrap">0</b><small>SCRAP FOUND</small></div><div><b id="final-cells">0</b><small>POWER CELLS</small></div><div><b id="final-data">0</b><small>DATA RECOVERED</small></div></div>
+      <div class="cliffhanger">TEMPORAL SIGNATURE DETECTED <strong>YEAR: 2026</strong></div>
+      <button id="restart" class="primary-btn">PLAY CHAPTER AGAIN <span>↻</span></button>
+    </div>
+  </div>
+
+  <div id="mobile-controls" class="hidden">
+    <div id="joystick"><div id="stick"></div></div>
+    <button id="mobile-interact">USE</button>
+    <button id="mobile-run">RUN</button>
+  </div>
+  <div id="error" class="error hidden"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
