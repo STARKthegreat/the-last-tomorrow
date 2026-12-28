@@ -26,7 +26,7 @@ export async function installComparison(scene,eli) {
 const shots=[
  {name:'01 / THE WASTELAND',eye:[1,3.4,11],end:[-1,2.5,1],look:[-9,3,-15]},
  {name:'02 / ABANDONED TRANSIT',eye:[-2,3.1,-5],end:[-3,2.4,-17],look:[-10,1.5,-18]},
- {name:'03 / ELI',eye:[2.4,1.7,11.6],end:[-2,1.85,11.5],look:[0,1.15,9]},
+ {name:'03 / ELI',eye:[2.4,1.7,6.5],end:[-2,1.85,6.6],look:[0,1.15,9]},
  {name:'04 / TEMPORAL LABORATORY',eye:[0,2.25,-79],end:[0,1.85,-89],look:[0,2.6,-96]}
 ];
 const V=a=>new THREE.Vector3(...a);
