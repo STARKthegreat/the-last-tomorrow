@@ -1,3 +1,4 @@
+import {cinematicStage} from './cinematic-world.js';
 import {installComparison,setupComparisonTour} from './compare.js';
 import {createEli} from './eli.js';
 
@@ -64,9 +65,10 @@ function init(){
   renderer.toneMappingExposure=1.18;
   mount.appendChild(renderer.domElement);
   clock = new THREE.Clock();
-  scene.add(new THREE.HemisphereLight(0xffe0c5,0x776674,2.05));
+  const hemi=new THREE.HemisphereLight(0xffe2bf,0x657782,1.65);scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xffc18a,3.2);sun.position.set(-32,29,-65);sun.target.position.set(0,0,-36);scene.add(sun.target);Object.assign(sun.shadow.camera,{left:-55,right:55,top:55,bottom:-55});sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.035;sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);scene.add(sun);
   buildWorld();
+  cinematicStage(scene,camera,sun,hemi);
   eliAvatar=createEli();scene.add(eliAvatar);updateCameraPose();
   window.addEventListener('resize',resize);
   document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.repeat)return;if(e.code==='KeyX')keys.low=!keys.low;if(e.code==='KeyE'){if(dialogueOpen)nextDialogue();else interact();}if(e.code==='KeyC'&&!e.repeat)toggleCamera();});
@@ -136,7 +138,7 @@ function buildWorld(){
     vertexShader:'varying vec3 v; void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader:`varying vec3 v; void main(){
       vec3 d=normalize(v);float a=distance(d,normalize(vec3(.19,.25,-1.)));
-      gl_FragColor=vec4(mix(vec3(.91,.42,.17),vec3(.11,.19,.24),smoothstep(.02,.8,d.y))+vec3(1.,.59,.22)*(.056/(a+.008)+4.*(1.-smoothstep(.053,.055,a))),1.);
+      gl_FragColor=vec4(mix(vec3(.69,.40,.21),vec3(.085,.15,.20),smoothstep(.02,.8,d.y))+vec3(1.,.62,.28)*(.024/(a+.014)+1.65*(1.-smoothstep(.034,.039,a))),1.);
       #include <colorspace_fragment>
     }`
   }));

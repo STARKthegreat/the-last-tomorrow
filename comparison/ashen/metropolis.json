@@ -1,0 +1,80 @@
+{
+  "version": "1",
+  "duration": 2,
+  "camera": {
+    "eye": [
+      0,
+      -46,
+      2.2
+    ],
+    "target": [
+      0,
+      8,
+      8
+    ],
+    "fov": 57
+  },
+  "light": {
+    "direction": [
+      -0.6,
+      0.35,
+      0.22
+    ],
+    "power": 1.2,
+    "ambient": 0.32,
+    "color": [
+      1,
+      0.73,
+      0.47
+    ],
+    "horizon": [
+      0.73,
+      0.46,
+      0.25
+    ],
+    "zenith": [
+      0.14,
+      0.22,
+      0.29
+    ],
+    "fog": 0.009
+  },
+  "materials": {
+    "stone": {
+      "color": "#786a59",
+      "roughness": 0.94
+    }
+  },
+  "objects": {
+    "town": {
+      "shape": "city",
+      "material": "stone",
+      "seed": 2230,
+      "height": 55,
+      "traffic": 0,
+      "wet": false,
+      "size": 100,
+      "people": 0
+    }
+  },
+  "tracks": {
+    "camera.eye": [
+      [
+        0,
+        [
+          0,
+          -46,
+          2.2
+        ]
+      ],
+      [
+        2,
+        [
+          0,
+          -39,
+          2.6
+        ]
+      ]
+    ]
+  }
+}
