@@ -1,8 +1,8 @@
 # Characters of Kisiwa Bay
 
-**The Last Tomorrow · One More Run · Character sheets · Draft 01**
+**The Last Tomorrow · One More Run · Character sheets · Draft 02**
 
-[Prologue](PROLOGUE.md) · [World Bible](WORLD_BIBLE.md) · [Game design](GAME_DESIGN.md)
+[Prologue](PROLOGUE.md) · [World Bible](WORLD_BIBLE.md) · [Game design](GAME_DESIGN.md) · [Eli’s home](home/HOME.md)
 
 Each sheet shows front, profile, rear and two expressions. The designs follow the prologue. Garments outside the storyboard framing are proposals. Each sheet fits its subject to the page independently. Set actual heights during scale tests.
 
