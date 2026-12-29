@@ -6,6 +6,8 @@
 
 **Scope.** Design a playable prologue and Chapter 1, *The Signal*, in detail. Sketch the rest of the story so the first chapter plants clues the ending can pay off. This document proposes future work. The [README](../README.md) describes the playable prototype.
 
+[World Bible & concept art](WORLD_BIBLE.md) · [24-frame prologue storyboard](PROLOGUE.md)
+
 [Brief](#brief) · [Story and ending](#story-and-ending) · [New Earth](#the-world-before-the-signal) · [Prologue](#prologue--one-more-run) · [Chapter 1](#chapter-1) · [Rules](#rules) · [Presentation](#presentation) · [Build plan](#build-plan) · [Decisions](#decisions)
 
 ## Brief
@@ -37,7 +39,7 @@ Three tests for every encounter:
 
 ### How the city became a roof
 
-The proposed setting is a fictional East African port on the Indian Ocean. Locals still give directions by landmarks below the water. “Across from the cinema” means the narrow bridge between its sign and the third floor of the flats. Kids born up here call the original pavement the seabed.
+The proposed setting is Kisiwa Bay, a fictional East African port on the Indian Ocean. Locals still give directions by landmarks below the water. “Across from the cinema” means the narrow bridge between its sign and the third floor of the flats. Kids born up here call the original pavement the seabed.
 
 | Era | What changed | What survives in play |
 |---|---|---|
@@ -90,7 +92,7 @@ Juma sent the mechanic up with the passengers. He signalled for the empty cage t
 
 **What twelve-year-old Eli remembers.** He stood on the high bridge counting the yellow bars of the lift. He saw the teacher, then the children. He kept looking behind them for his dad. For two years he has hated hearing people call Juma a hero because they always end the story before the empty lift came back up.
 
-**What to reveal when.** At the memorial, a surviving child has left a little wire lift with four figures. Eli straightens its crooked rail. The complete rescue comes later, when the player can do something with the memory. Keep Juma’s death off screen.
+**What to reveal when.** At the memorial, a surviving child has left a little wire lift with four figures. Eli straightens its crooked rail. The prologue shows fragments of the rescue. The later lab record explains why the lift lost power, when the player can do something with the memory. Keep Juma’s death off screen.
 
 ### The gift
 
@@ -154,7 +156,7 @@ Lift the shutter. First uninterrupted view of the drowned city. Let the player s
 
 At the finish Eli automatically turns toward an empty crate where Nia used to sit. Hold the look for one beat and release the camera. If he rode and beat her time he starts, “You owe me—” and stops. Otherwise he sets the crate upright. Either way the ferry bell rings twice. The same two notes are on Nia’s last message. Play the radio handoff memory here.
 
-### 3 · The passenger window · 8–12 minutes
+### 3 · The last lift and the passenger window · 8–12 minutes
 
 Pass Juma’s memorial rail. Match the name on the spanner to the inscription. Straighten the wire lift beside it. A second horn sounds from the empty transit depot. Eli shelters in the old ticket booth when an ash gust rolls in. There is time to watch the school hoop disappear under a passing wake.
 
