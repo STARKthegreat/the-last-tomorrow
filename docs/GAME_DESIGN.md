@@ -1,12 +1,12 @@
 # THE LAST TOMORROW
 
-**Game design document · v0.1 · 29 December 2026 · Preproduction**
+**Game design document · v0.2 · 29 December 2026 · Preproduction**
 
-> A scavenger follows a distress call through a drowned city. The man on the radio wants to send him back in time. Someone is still paying the electricity bill for a laboratory that officially closed.
+> Fourteen-year-old Eli leaves home to repair a fan. He finds four seconds of his sister’s voice.
 
-**Scope.** Design Chapter 1, *The Signal*, in detail. Sketch the rest of the story so the first chapter plants clues the ending can pay off. This document proposes future work. The [README](../README.md) describes the playable prototype.
+**Scope.** Design a playable prologue and Chapter 1, *The Signal*, in detail. Sketch the rest of the story so the first chapter plants clues the ending can pay off. This document proposes future work. The [README](../README.md) describes the playable prototype.
 
-[Brief](#brief) · [Story and ending](#story-and-ending) · [Chapter 1](#chapter-1) · [Rules](#rules) · [Presentation](#presentation) · [Build plan](#build-plan) · [Decisions](#decisions)
+[Brief](#brief) · [Story and ending](#story-and-ending) · [New Earth](#the-world-before-the-signal) · [Prologue](#prologue--one-more-run) · [Chapter 1](#chapter-1) · [Rules](#rules) · [Presentation](#presentation) · [Build plan](#build-plan) · [Decisions](#decisions)
 
 ## Brief
 
@@ -16,7 +16,7 @@
 | Established format | Single-player browser survival adventure. First person by default, switchable third person. Start with one chapter. |
 | Proposed player experience | Feel resourceful in a place where every useful object once belonged to someone. Find out who was promised a future and who was left behind. |
 | Proposed audience | Players who enjoy environmental mysteries, exploration, light stealth and mechanical puzzles. No weapons required. |
-| Proposed length | 20–25 minutes for a first playthrough, including time to explore. Validate with new players. |
+| Proposed length | 10–12 minutes for the prologue and about 26 for Chapter 1. Allow 36–38 minutes for a first run, plus optional exploration. Validate with new players. |
 | Outside Chapter 1 | Playable time travel, combat, open-world traversal, procedural loot, crafting trees and multiple endings. |
 
 **Design status.** Everything below is proposed unless identified as a prototype fact. A decision becomes established after review. Keep the two existing builds available for comparison during preproduction.
@@ -31,13 +31,93 @@ Three tests for every encounter:
 2. **Can they change their mind?** Show the second route from the first, then let them cross between routes.
 3. **Does the object tell a story?** A corporate seal on an emergency kit reappears on the professor’s paperwork. Remove a pickup if it adds only another stop.
 
+## The world before the signal
+
+**Opening promise.** Let the player have a good minute in Eli’s life before asking them to save it. He is fourteen. He likes going fast, hates being watched while he reads and can identify a bad wheel bearing by ear. He still tries to beat his sister’s time down the old ferry ramp.
+
+### How the city became a roof
+
+The proposed setting is a fictional East African port on the Indian Ocean. Locals still give directions by landmarks below the water. “Across from the cinema” means the narrow bridge between its sign and the third floor of the flats. Kids born up here call the original pavement the seabed.
+
+| Era | What changed | What survives in play |
+|---|---|---|
+| 2026 | Transit workshops join a shared municipal emergency power network. | A blue line connects bus depots, pumps and clean-air rooms. It will matter again when the streets are dry. |
+| 2091 | After repeated evacuations, Eden takes over shelter admissions. Emergency routes acquire a second, restricted timetable. | Two destinations appear under the same route number. The newer one is pasted over the first. |
+| 2160–2210 | Rising seas, failed coastal defences and repeated storms drive homes upstairs. Industrial fires and dust make unfiltered days rare. | A school basketball hoop sits just above the tide. Plank bridges run through former bedroom windows. Families grow onions in rain gutters. |
+| 2228 | A surge breaches the pump district. The seawall holds in the private harbour. | One side of the channel still has streetlights. On Eli’s side the pump crews mark the dead by hand. |
+| 2230 | Scientists warn that the remaining systems keeping Earth habitable may fail within a year. Eden stops dispatching filters to unregistered roofs. | On the morning bulletin the forecast is followed immediately by a neighbour asking for a spare washer. Both things matter today. |
+
+**Ordinary life.** A tailor repairs mask straps on a pedal machine. Children send homework across the gap in a biscuit tin on a pulley. A man rows between balconies calling out football scores. People still argue about whose turn it is to clean the rain tank. Let one exchange finish without turning it into a quest.
+
+### Who is waiting for Eli?
+
+- **Dad — Juma, a ferry mechanic.** He taught Eli to listen for a missing beat in a motor. He died in the 2228 surge when the lower pump room flooded. His crew recovered his body. His name is on the brass rail outside the old ferry office. Eli keeps his bent 10 mm spanner because it reaches behind the fan housing better than a straight one.
+- **Mum — Asha, a transit electrician.** She drew routes in blue grease pencil and put a small fish beside safe places to breathe. Six weeks ago Eden offered the family two seats on the last evacuation bus. Asha stepped aboard to hand the driver both children’s passes. She meant to get back off. On the platform Nia argued for a third seat. The doors closed early. Eli saw his mother pounding the window as the bus pulled away.
+- **Nia, 19, Eli’s older sister.** She refused to leave him at the stop. She took him home, marked the depot on Mum’s old map and went out the next morning to trace the bus. She promised to call at dusk. Her last transmission was two taps and the sound of the ferry bell. Eli has spent 41 evenings listening for a third sound.
+- **Mama Rehema, the tailor across the gap.** She offered a bed. Eli sleeps in his family’s rooftop repair room because the fixed aerial there still receives Nia’s channel. They share breakfast, trade repairs and check in by pulley every evening. Rehema knows his route today. If he fails to call, she will alert the ferry crew. He lives alone within a community that notices his absence.
+
+**Writer’s truth — keep out of the opening.** Asha was taken to Eden’s screening depot and put to work maintaining shelter power. Nia found her there. They are alive, cut off from civilian radio, and using service logs to record where rejected families went. Their work began before Eli found the professor. Let the player first suspect this from a fresh fish mark, then prove it with a dated recording. Never turn Juma’s death into a second missing-person mystery.
+
+### The gift
+
+On his fourteenth birthday, three months before the opening, Nia gave Eli a skateboard she built from a ferry bench and four mismatched wheels. One wheel is yellow. She painted a crooked white finish line at the bottom of the ramp, then rode the course in 38 seconds. He insists she started early.
+
+> **Nia, on an old birthday recording**  
+> “Fourteen today. Old enough to stop blaming the board.”  
+> **Eli**  
+> “You put a shopping trolley wheel on it.”  
+> **Nia**  
+> “And I still beat you.”
+
+Play this while the player spins the yellow wheel at the bench. Let the joke breathe. Save the news of her disappearance for the bottom of the ramp.
+
+## Prologue — One More Run
+
+**10–12 minutes before the Chapter 1 title.** The initial objective is *Get the roof fan through tonight*. No global rescue briefing. No professor portrait. Keep the time machine out of sight.
+
+### 1 · The room above the sea · 0–3 minutes
+
+Open on a ceiling fan turning with one irregular click. The player can look around immediately. Hold the bent spanner against the housing to find the fault. The brush is worn through. A picture inside the cover shows the same part in a bus ventilation motor. The battery will last until dusk, so there is no real-time countdown.
+
+Eli opens the tin for breakfast. Three spoons rattle. He picks one up. Across the gap Rehema sends over a flatbread wrapped in yesterday’s filter bulletin.
+
+> **Rehema** · “Got room at ours tonight.”  
+> **Eli** · “Your aerial only gets the harbour.”  
+> **Rehema** · “I know. I ask you every morning anyway.”
+
+Pick up the skateboard and hear the birthday recording. An accessible family page in the notebook shows names, faces and ages. Keep the main facts on the required route even if the player skips every optional inspection.
+
+### 2 · The old ferry run · 3–6 minutes
+
+Lift the shutter. First uninterrupted view of the drowned city. Let the player see the two sides of the harbour, then follow the white stripe down a sunlit ramp. One push carries Eli through the first bend. Give him a small, involuntary laugh. A hand-painted sign says **NIA 0:38**. Walking is equally valid. The timer is optional and never gates progress.
+
+At the finish Eli automatically turns toward an empty crate where Nia used to sit. Hold the look for one beat and release the camera. If he rode and beat her time he starts, “You owe me—” and stops. Otherwise he sets the crate upright. Either way the ferry bell rings twice. The same two notes are on Nia’s last message.
+
+### 3 · The passenger window · 6–9 minutes
+
+Pass Juma’s memorial rail. Match the name on the spanner to the inscription. A second horn sounds from the empty transit depot. Eli shelters in the old ticket booth when an ash gust rolls in. There is time to watch the school hoop disappear under a passing wake.
+
+At the booth, pull down a damaged sunblind. Four brief sounds return from the evacuation six weeks ago. The ticket punch clicks twice. Nia says, “There are three of us.” The door hisses. Asha hits the glass. Show the remembered window reflected over today’s empty stop. Keep the scene captioned and skippable.
+
+> **Eli, recording today’s check-in** · “Day forty-two. Dad’s spanner finally fits something. I’m trying the depot, Nia. Same time tonight.”
+
+### 4 · The fish on the map · 9–12 minutes
+
+The player opens the family’s tool locker with the spanner. Inside is Asha’s folded maintenance map. Nia has circled **Depot 7** and written **Mum’s bus came back empty. Check the dispatch log.** One corner is missing. Through the booth window, the player can align the printed mast with the real red mast and find the orange bus. Offer automatic alignment and a text route.
+
+A child across the channel calls for Eli to do the ramp again. He holds up one finger. The player chooses when to walk through the depot door. Save the map and board, fade the street sound under two radio clicks, then show **THE LAST TOMORROW · Chapter 1 · The Signal**.
+
+### Mandatory information and optional depth
+
+Before the title, players should know Eli’s age, what happened to his father, why his mother and sister are missing, why he sleeps here and what part he needs. The notebook records the facts after each required beat. Optional objects add texture, such as the ferry race dispute and Rehema’s badly patched football. Never hide a route clue behind an optional collectible.
+
 ## Story and ending
 
 ### Cast and motives
 
 | Character | What they want | How the player learns it |
 |---|---|---|
-| Eli | Keep the rooftop shelter’s air scrubber running. He knows how to strip a bus and has never seen an ocean without a seawall. | He tests a cartridge by tapping it twice. Later he recognises the same failing rhythm in the lab pump. |
+| Eli, 14 | Repair the roof fan, get proof that his family survived and decide who can help him. | He records a message every evening. His idea of home slowly expands beyond the room with the aerial. |
 | Professor Micheal | Use his last working ring to expose the decision that condemned the city. He fears Eli will walk away if he admits his role. | He handles a cancellation order calmly, then folds a second receipt to hide his signature. |
 | Project Eden’s sponsors | Keep control of a shrinking network of powered shelters. Their public argument is that opening every intake would overwhelm it. | Follow identical inventory numbers from public emergency stores to private reserves. A maintenance log gives the player evidence to challenge the capacity claim. |
 
@@ -47,10 +127,10 @@ Three tests for every encounter:
 
 | Chapter | Place and player action | Reveal or consequence |
 |---|---|---|
-| 1 · The Signal | In 2230, recover a power cell, open a sealed checkpoint and start the ring. | An invoice contradicts the shutdown order. The console locks onto 2026. Eli hears his own voice. |
-| 2 · Before the Water | In 2026, find the transit workshop while the city still works. Trace a serial number to the first municipal air and water network. | The network has a public emergency override. Eli leaves its maintenance instructions where future engineers can find them. |
-| 3 · The List | Follow the ring’s next recorded test to 2091. Compare shelter allocations with pump capacity and divert one bus to an excluded district. | Eden began selecting survivors in 2091. The sponsors diverted backup power to private reserves. The bus Eli warned himself about takes passengers to a screening centre. |
-| 4 · The Last Tomorrow | Return to the changed city in 2230. Use the preserved override to reconnect the districts. Send the warning to the bus radio before routing the ring’s remaining power to the pumps. | Rooftop scrubbers restart across the district. A second shelter answers Eli’s call. The city has time to rebuild, and the ring goes dark. |
+| 1 · The Signal | In 2230, recover a power cell, open a sealed checkpoint and start the ring. | Eli hears Nia with Asha. Micheal’s signature appears twice. The console locks onto 2026 and Eli hears his own warning. |
+| 2 · Before the Water | Return the brush and recording to Rehema. Decide to follow the archive key back to its source. In 2026, find the workshop while the city still works. | Eli finds the public emergency override. A recovered audit reveals Micheal knowingly approved private transfers. Eli confronts him over the radio. Eli leaves the override instructions where future engineers can find them. |
+| 3 · The List | Follow the ring’s next recorded test to 2091. Compare shelter allocations with pump capacity and divert one bus to an excluded district. | Eden began selecting survivors in 2091. Micheal releases his own audit trail to the shelters, knowing it implicates him. The sponsors diverted backup power to private reserves. The bus Eli warned himself about takes passengers to a screening centre. |
+| 4 · The Last Tomorrow | Return to the changed city in 2230. Use the preserved override to reconnect the districts. Send the warning to the bus radio before routing the ring’s remaining power to the pumps. | Rooftop scrubbers restart across the district. Asha and Nia use their service logs to call the excluded shelters. Nia asks Eli whether he finally beat 38 seconds. The city has time to rebuild, and the ring goes dark. |
 
 **Why cut the funding?** In this version, Micheal helped Eden authenticate its private power transfers. He withdrew permission when he discovered the exclusions. The sponsors copied his authorisation, cancelled public research and kept the ring powered for their own evacuation. They knowingly abandoned people. The story asks whether that amounts to planning their deaths.
 
@@ -68,32 +148,85 @@ Three tests for every encounter:
 
 ### Level flow
 
-One continuous transit district. Arrows indicate progression. Keep both routes traversable until Eli opens the gate.
-
 ```text
-Roof → stairs → bus radio [save 1] → junction
-                                      ├── upper catwalk ──┬── locker ──┐
-                                      │                 ladder         ├→ relay [save 2]
-                                      └── pump house ─────┴── cabinet ─┘       ↓
-                                                                        checkpoint
-                                                                             ↓
+Home → ferry ramp → ticket booth → map [save 0] → CHAPTER TITLE
+Depot 7 → orange bus [save 1] → first shot → junction
+                               ├── upper catwalk ──┬── locker ──┐
+                               │                 ladder         ├→ relay [save 2]
+                               └── pump house ─────┴── cabinet ─┘       ↓
+                                                                    checkpoint
+                                                                         ↓
 Ring ← observation bay ← generator ← professor and ledger ← lab [save 3]
 ```
 
-The red mast locates the checkpoint from above. The orange bus leads to the junction. From either fork, a thick insulated cable runs toward the same gate. Put the ladder before the two supply caches. Put a safe landing on both ends.
+Both routes converge at the mast. Put the ladder before both caches, with safe cover at each landing. The storyboard’s rooftop establishing shot now belongs to the prologue. Frame two opens the chapter proper.
 
-### Shot list and playable beats
+### The route to Micheal
 
-| Minute | Direction and sound | Player action | Exit condition |
-|---|---|---|---|
-| 0–2 · Above the Waterline | Hold a wide view for up to eight seconds. Two horn blasts. Settle behind Eli, then honour the selected camera. | Follow the transit stripe down the stairs. | Reach the bus without a tutorial popup obscuring the route. |
-| 2–5 · The Empty Bus | A gloved hand turns a dial. “If anyone can hear me, I need a power cell. The ones under the seats will do.” | Tune the radio and take the loom beneath a missing seat, in either order. | Both actions complete. The route sketch becomes available. |
-| 5–11 · Two Ways Across | Keep the mast between the lit upper walkway and a flooded workshop. Let Eli see a drone beam and bubbling water from safety. | Choose a risk, cross over if needed and recover one kit. | Reach the relay with the loom, fuse and cell. |
-| 11–15 · The Silent Checkpoint | A motor rises in pitch. The scanning beam narrows. The crate seal matches the gate. | Cross on the return sweep, fit the fuse and bridge the broken circuit. | Gate latches open. Terminal displays “Research grant suspended.” |
-| 15–18 · The Second Signature | In a pool of warm desk light, Micheal lays out two papers. “I signed the first one.” | Compare the dates, question Micheal and hand over the cell. | Power reaches the three control stations. |
-| 18–22 · The First Spark | A pulse travels through the conduits. The ring lights only after the third correct input. | Match the generator, observation and core signals. | The console displays 2026. Eli’s radio says, in his own voice, “Don’t get on the bus.” Cut to black. |
+| Chapter time | What happens | What the player can do |
+|---|---|---|
+| 0–4 min · The empty bus | Eli retrieves a brush for home and copper for the relay. Removing the fan grille exposes a dispatch strip with the missing service route. The radio crackles on the same channel he checks every night. | Lay the strip across the map. The line from Depot 7 goes through the red mast to **P-3 · Pump Research**, beneath the checkpoint. Tune the radio or salvage first. Unclip the handset to carry it. |
+| 4–7 min · First shot | Eli follows a painted fish into the yard. His wheel catches a loose grate. A drone turns, targets him and fires. | Get behind the bus, throw a stone at a distant metal sign and slip through while the drone investigates. Walking players trigger the grate with a boot. |
+| 7–13 min · Two ways across | The map shows a high service walk and a lower pump channel. One has a moving beam and the other a tide stain. | Choose a route, switch by ladder if needed, collect one kit. Mark the chosen path in pencil. |
+| 13–17 min · The silent checkpoint | A second drone guards the relay. It carries the same triangle as the evacuation tickets. | Distract it or time a crossing. Use the loom and fuse to open the gate. The terminal says “Research grant suspended.” |
+| 17–22 min · The second signature | The lift descends to P-3. Someone has drawn a fresh fish on the inside of the airlock. | Keep the door open, question Micheal, check a dispatch record and decide when to lend him the cell. |
+| 22–26 min · The first spark | A pulse passes through three conduits. The radio comes alive again. | Match the generator, observation and core signals. See 2026 and hear Eli’s own voice. Call home before the cut. |
 
-**Pacing fallback.** If the player misses the stairwell, repeat the horn with a directional caption. If they reach the relay empty-handed, highlight the missing part and the nearest reachable cache. Avoid making them listen to the entire transmission again.
+### The first voice
+
+> **Micheal** · “P-3 to the pump crew. If you can hear this, I’m on backup power. Anyone still out there?”  
+> **Eli** · “Did a girl come through there? Yellow jacket. Her name’s Nia.”  
+> **Micheal** · “Who gave you this frequency?”  
+> **Eli** · “My mother.”  
+> *A long pause. Paper sliding across a desk.*  
+> **Micheal** · “Then you know where the blue line ends.”
+
+The radio cuts out. Eli wants the passenger records. The player already has the brush and could go home. Give them time to mark P-3 and send Rehema a short route update. The next objective reads **Find out where Mum’s bus went**. The time machine is still a secret.
+
+**Map behaviour.** The paper map is always recoverable from the notebook. The dispatch strip completes the route even if picked up before tuning. Tap each landmark for an accessible text direction and a sketch. Mirror the fish symbols in the world. If a player gets lost, offer a bearing to the last known landmark. The paper never predicts enemy positions.
+
+### The first shot and the stone
+
+1. **Warning.** A yellow sweep crosses an empty patch of road. A tightening tone, a reticle and the caption *Drone targeting you* give two seconds to react. Show a concrete barrier within a step of the starting position.
+2. **Impact.** The first round tracks Eli’s last position and punches through the bus mirror beside him. If he already ducked, let him see the hole from cover. This authored shot cannot injure him. Keep camera control and provide a reduced-flash version. The next shot uses normal suit damage.
+3. **Discovery.** A chip of mirror strikes a hanging sign. The drone pivots toward the clang. Loose stones sit on the safe side of the barrier. Let players notice the connection before offering the prompt.
+4. **Experiment.** Throw at the sign, a puddle or concrete. On a clear hit the lens turns, the beam swings and the drone visits the impact. If a player slips through without throwing, count that as success. A miss leaves more stones within reach.
+5. **Payoff.** At the next encounter, the sign is on the wrong side of the path. Players can lure the drone to a drainpipe, use cover or wait for the sweep. Never require one exact throw.
+
+### First meeting — leave the door open
+
+Start from Eli’s eye height. No cut to a welcoming close-up. Micheal locks the airlock by reflex, sees Eli back away and releases the inner latch. The outer pressure door remains sealed. Eli keeps the board between them. The cell stays in the player’s inventory.
+
+> **Eli** · “Leave it open.”  
+> **Micheal** · “The air in the hall—”  
+> **Eli** · “I’ve got a mask.”  
+> *Micheal steps away from the switch.*  
+> **Micheal** · “All right.”  
+> **Eli** · “You knew my mum.”  
+> **Micheal** · “She taught me to read her maps. I told her that bus went to a shelter.”  
+> **Eli** · “Did it?”  
+> **Micheal** · “I never checked.”
+
+Let the player ask **Where is she?**, **Who signed this?** or **Why do you need my cell?** in any order. The records terminal is available immediately. No dialogue choice obliges Eli to hand over the cell.
+
+- **Evidence before promises.** Micheal gives Eli a working terminal and turns away while Eli listens. A dispatch recording from yesterday contains Nia’s voice saying, “Mum, pass me the blue pencil.” Eli replays those four seconds. For the first time he knows they were together yesterday. The file has no current location.
+- **A reason to doubt him.** The cancellation order and a later private power receipt both carry Micheal’s signature. “I signed the first one.” Asked about the buses, he admits designing the authorisation system. He does not yet admit how many transfers he approved.
+- **A test of character.** The lab has one charged emergency pack. Eli asks him to power the rooftop radio repeater instead of keeping it for the ring. Micheal connects it. Rehema answers and confirms the channel works. The salvaged cell is still needed for the ring.
+- **Terms of cooperation.** Micheal explains that a low-power test can trace the archive’s original entry. Eli insists on keeping a copy and on nobody stepping through. He can inspect the machine, question Micheal or leave the room and return. Only **Lend cell for one test** starts the puzzle. No ticking clock forces the choice.
+
+> **Micheal** · “You can trust me.”  
+> **Eli** · “Show me how to switch it off.”
+
+Micheal puts Eli’s hand on the cutoff lever. Let the player test it before charging the ring. This is their first agreement. Trust remains unsettled.
+
+### Last sound
+
+The console displays the first anchor, 2026. A second signal cuts across it, undated. The removable bus radio on the bench speaks in Eli’s own voice. **“Don’t get on the bus.”** Eli pulls the cutoff. Silence. On the newly restored rooftop channel he taps twice. Rehema answers twice.
+
+> **Eli** · “Could you leave that bed made up tonight?”
+
+Cut there. The discovery has changed where he is willing to sleep. He still has his board, his mother’s map and the brush for the fan.
+
 
 ## Rules
 
@@ -102,6 +235,15 @@ The red mast locates the checkpoint from above. The orange bus leads to the junc
 The [current game](../src/main.js) requires a beacon, 12 scrap, three cells, four data fragments and a keycard. Its professor explains Eden’s selection program in the lab. Saves last for the session. The [browser regression test](../tests/gameplay.py) uses scripted positioning.
 
 For the next design test, replace the compulsory scavenger checklist with **one loom, one fuse and one cell**. Replace the early explanation of Eden with the disputed signature. Keep the three-station puzzle, the unknown temporal signature and the 2026 destination. Keep the old test for the prototype until the new rules are approved.
+
+### Skateboard and stones
+
+| Action | Proposed behaviour | Limit or fallback |
+|---|---|---|
+| Ride | Mount on dry, broad ground. Push to gain speed, coast downhill and brake before curves. The yellow wheel clicks once per turn. | Walking reaches every required area. At stairs, deep water or the lab threshold, give a dismount cue and attach the board to Eli’s pack. Never lose the gift on failure. |
+| Choose silence | Carry the board past patrols. Riding on metal makes a drone investigate within 12 m. | Show a sound-radius icon before committing to noisy surfaces. A sound alone cannot trigger a shot. |
+| Aim and throw | Carry three stones. Hold aim for a short arc with a landing marker, release to throw up to 12 m. Allow tap-to-aim and cancel. | Refill from rubble at cover. A stone hitting a drone cannot destroy it. A missed or cancelled throw cannot lock progression. |
+| Investigate | Metal draws an idle drone within 15 m for five seconds, concrete within 8 m for three, water within 5 m for two. | A drone that sees Eli prioritises him. Break line of sight before throwing. Use a distinct sound and caption when it returns to patrol. |
 
 ### Survival and stealth
 
@@ -119,9 +261,9 @@ Starting values for the first greybox. Tune them after watching players.
 - Highlight an object only when visible and within roughly 2 m. Show one action at a time. Support interaction from either camera without reaching through walls.
 - Taking a kit grants the fuse and cell together. Set a permanent kit-found flag. The other cache now holds an optional filter refill, even after parts have been spent.
 - The relay checks the radio, loom, fuse and reserved cell before consuming the loom and fuse together. Keep the cell for the lab. Repeated interaction with the repaired relay cannot consume anything.
-- Save 1 follows the radio and loom. Save 2 occurs behind safe cover at the relay approach with the complete kit. Save 3 follows entry to the lab. Store gate state separately so a failure never closes a repaired gate.
+- Save 0 follows the map at the booth. Save 1 follows the radio, map strip, brush and loom at the bus. Save 2 occurs behind safe cover at the relay approach with the complete kit. Save 3 follows entry to the lab. Retain the recording, repeater and loan state after use. The first harmless shot plays once per session.
 - For the first test, keep progress in memory. Show “Progress lasts until you close or reload this tab.” Offer a confirmed restart. Decide on persistent storage before wider playtesting.
-- If Eli falls or runs out of air before Save 1, return to the roof with completed interactions intact. A kit collected after Save 1 stays collected on retry.
+- Before Save 0, return to the last safe landing. After Save 0, use the latest checkpoint. Preserve all story items, gate state, board and collected kit. Recharge the filter on recovery.
 
 ### Temporal core puzzle
 
@@ -131,7 +273,7 @@ Starting values for the first greybox. Tune them after watching players.
 | Observation | Two middle tones and two bars | Window shutters open to show the ring. |
 | Core | Three high tones and three bars | The machine draws power and displays its destination. |
 
-Allow unlimited clue replays. A wrong input resets only the sequence. After two failed attempts, offer a slow replay with numbered captions. After success, lock all three stations and allow the closing transmission to be replayed from the ending screen.
+Allow unlimited clue replays. A wrong input resets only the sequence. After two failed attempts, offer a slow replay with numbered captions. A voluntary cutoff before success safely resets the pulses and preserves the cell. After success, lock all three stations and allow the closing transmission to be replayed from the ending screen.
 
 ## Presentation
 
@@ -145,11 +287,11 @@ One proposed East African coastal city, seen at three elevations. Choose a preci
 | Street and pump house | Cold green-grey water, salt stains at a consistent height, half-submerged transit shelters | Orange bus, dry ledges, bubbles and warning stencils |
 | Lab | Repaired copper coils, mismatched fasteners, dark teal walls, a warm desk lamp | Two dated papers, conduit shapes, the gap in the ring |
 
-**Eli.** Slim teenage scavenger, short tight curls, faded teal jacket, mustard sleeve band, canvas pack with one thin battery light. The respirator comes down only in clean air. Match gloves, sleeve wear and radio scale in both cameras. Animate his weight shifting before he pulls the loom free.
+**Eli.** Slim fourteen-year-old scavenger, short tight curls, faded teal jacket, mustard sleeve band, canvas pack with one thin battery light. The respirator comes down only in clean air. Match gloves, sleeve wear and radio scale in both cameras. Animate his weight shifting before he pulls the loom free.
 
 **Micheal.** Greying beard, repaired lab coat and one scorched cuff. He looks at the papers before answering Eli. Use a pause and a folded receipt to convey unease.
 
-**Art needed before construction.** Review a character turnaround for Eli, his first-person hand poses, Micheal’s expressions, the bus interior, an overhead fork layout, and a grey-value study of the ring. Include a scale figure and a camera position on each environment sheet.
+**Art needed before construction.** Review a character turnaround for Eli, his first-person hand poses, Micheal’s expressions, the roof repair room, the family map, Nia’s board, the bus interior, an overhead fork layout, and a grey-value study of the ring. Include a scale figure and a camera position on each environment sheet.
 
 ### Controls, HUD and sound
 
@@ -159,6 +301,9 @@ One proposed East African coastal city, seen at three elevations. Choose a preci
 | Sprint, jump, crouch | Shift, Space, X | Sprint toggle, jump, crouch |
 | Inspect or use | E | Context button |
 | Change camera | C | Camera toggle |
+| Board and brake | B to mount or carry, S to brake while riding | Board toggle and brake |
+| Stone | Hold right mouse to aim, release to throw, X to cancel while aiming | Aim, throw and cancel buttons |
+| Map and family notebook | M | Folded map icon |
 | Pause | Escape | Pause button |
 
 Keep collision, interaction and detection tied to Eli. Pull the follow camera inward near walls. Preserve facing when switching views. Offer reduced camera motion, adjustable sensitivity and captions. The target HUD arrangement is:
@@ -187,16 +332,17 @@ Review each block before expanding scope. A greybox means playable, untextured g
 
 | Block | Deliverable | Exit test |
 |---|---|---|
-| 0 · Preproduction | Approve this brief, six shots, route map, visual sheets and interface sketches. | Resolve the first four decisions below. No gameplay changes in this draft. |
-| 1 · Roof to radio | One 25 m approach, 2 m clear stairs, bus shell, radio, captions and loom. | Four of five new players find the radio unaided in 90 seconds. Test both cameras across the group. No camera clipping. |
-| 2 · Fork and relay | Two routes, one crossover, scan, filter, kit and gate. | Finish upper, lower and both crossover paths. Retry after each pickup and repair. No lost or duplicated parts. |
-| 3 · Complete greybox | Documents, professor, node puzzle and ending. | Finish without teleporting. Recover from an incorrect sequence. Explain the discrepancy in the ledger. |
+| 0 · Preproduction | Approve this brief, four prologue sequences, six chapter beats, route map, visual sheets and interface sketches. | Resolve the first four decisions below. No gameplay changes in this draft. |
+| 1 · Home to finish line | Fan, pulley dialogue, gift recording, ramp, optional timing and empty crate. | Four of five new players can name Eli’s age, the gift giver and the repair goal. Test walking and skating in both cameras. |
+| 1B · Map to radio | Memorial, memory, map, bus and dispatch strip. | Players explain why Eli lives alone and find P-3 on the map without an objective arrow. |
+| 2 · Fork and relay | First shot, stone lure, two routes, crossover, scan, filter, kit and gate. | Finish upper, lower and both crossover paths. Retry after each pickup and repair. No lost or duplicated parts. |
+| 3 · Complete greybox | Recording, professor, repeater, cutoff, node puzzle and ending. | Finish without teleporting. Recover from an incorrect sequence. Explain the discrepancy in the ledger. |
 | 4 · Finished sample | Bring the bus stop alone to final art, lighting, animation and sound quality. | Compare against shot 2, check both cameras and record performance on the agreed device. |
 | 5 · Chapter production | Finish the remaining zones one at a time. | Capture a continuous run, review matched screenshots, check touch controls and captions, and approve a preview before release. |
 
 ### Playtest protocol
 
-Give each new tester only “Find out who called for help.” Record time to radio, first route, switches, detections, retries, puzzle attempts, total time and where help was requested. Ask what they think happened to the funding, what they believe the warning means and which landmark they remember. Treat all timings above as hypotheses. Record results separately from proposed targets.
+Begin with no instructions beyond the fan objective. After the title ask whose voice they hope to hear. After the first shot ask how they would move the drone. At the cutoff ask what Eli has agreed to and whether they believe Micheal. Record time to radio, first route, switches, detections, retries, puzzle attempts, total time and where help was requested. Ask what they think happened to the funding, what they believe the warning means and which landmark they remember. Treat all timings above as hypotheses. Record results separately from proposed targets.
 
 ## Decisions
 
@@ -208,4 +354,4 @@ Give each new tester only “Find out who called for help.” Record time to rad
 | 4 · Story direction | Eden protects private reserves. Eli restores public access. | Deliberate extermination would need distinct evidence, motives and a different final confrontation. |
 | 5 · Production details | Confirm professor spelling, baseline device, save policy and touch scope before the finished sample. | Revisit controls and memory budgets if mobile becomes the primary platform. |
 
-**Next review:** walk through the six shots, trace both routes and settle decisions 1–4. The first playable block after approval ends at the bus.
+**Next review.** Decide whether the family recording should confirm both survivors this early, whether the evacuation separation feels credible and whether Micheal has earned a single test. Stage the room, the ramp and the empty crate first. Keep the existing builds unchanged until approval.
