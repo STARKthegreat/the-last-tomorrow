@@ -1,7 +1,7 @@
 # THE LAST TOMORROW · World Bible
 
 **Draft 01 · Kisiwa Bay, 2230**  
-Setting proposal for [One More Run](PROLOGUE.md) and the [game design document](GAME_DESIGN.md). Spoilers for the writing team. The place, companies and future history are fictional. Names are working choices.
+Setting proposal for [One More Run](PROLOGUE.md) and the [game design document](GAME_DESIGN.md). See the [character design sheets](CHARACTERS.md) for turnarounds and performance notes. Spoilers for the writing team. The place, companies and future history are fictional. Names are working choices.
 
 ![Family, repair room, roof settlement, skateboard, hand tools and Eli](boards/kisiwa.webp)
 
