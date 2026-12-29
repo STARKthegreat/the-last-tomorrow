@@ -1,14 +1,15 @@
 # THE LAST TOMORROW
 
-**Game design document · v0.3 · 29 December 2026 · Preproduction**
+**Game Design Document · V1.0 · 29 December 2026**  
+Preproduction baseline for the browser greybox. Contains campaign spoilers.
 
 > Fourteen-year-old Eli leaves home to repair a fan. He finds four seconds of his sister’s voice.
 
-**Scope.** Design a playable prologue and Chapter 1, *The Signal*, in detail. Sketch the rest of the story so the first chapter plants clues the ending can pay off. This document proposes future work. The [README](../README.md) describes the playable prototype.
+[Gameplay Mechanics Bible](GAMEPLAY_MECHANICS.md) · [Prologue Level Design](PROLOGUE_LEVEL_DESIGN.md) · [Storyboard](PROLOGUE.md) · [World Bible](WORLD_BIBLE.md) · [Cast](CHARACTERS.md)
 
-[World Bible & concept art](WORLD_BIBLE.md) · [24-frame prologue storyboard](PROLOGUE.md)
+Use this document for player experience, story and scope. The Mechanics Bible owns inputs, state changes and tuning. The level document owns distances, encounter staging and acceptance tests. The storyboard supplies shot references. The [README](../README.md) describes the earlier build. V1.0 sets the design for the next build. It makes no claim that these features have shipped or passed playtesting.
 
-[Brief](#brief) · [Story and ending](#story-and-ending) · [New Earth](#the-world-before-the-signal) · [Prologue](#prologue--one-more-run) · [Chapter 1](#chapter-1) · [Rules](#rules) · [Presentation](#presentation) · [Build plan](#build-plan) · [Decisions](#decisions)
+[Brief](#brief) · [World](#the-world-before-the-signal) · [Prologue](#prologue) · [Campaign](#story-and-ending) · [Chapter 1](#chapter-1) · [Rules](#rules) · [Presentation](#presentation) · [Build plan](#build-plan)
 
 ## Brief
 
@@ -16,22 +17,31 @@
 |---|---|
 | Established premise | Earth, 2230. Pollution, warming and rising seas have left survivors scavenging for tools and clean air. Scientists give Earth less than a year. Corporate sponsors pull a professor’s time-travel funding. |
 | Established format | Single-player browser survival adventure. First person by default, switchable third person. Start with one chapter. |
-| Proposed player experience | Feel resourceful in a place where every useful object once belonged to someone. Find out who was promised a future and who was left behind. |
-| Proposed audience | Players who enjoy environmental mysteries, exploration, light stealth and mechanical puzzles. No weapons required. |
-| Proposed length | 12–15 minutes for the prologue and about 26 for Chapter 1. Allow 38–41 minutes for a first run, plus optional exploration. Validate with new players. |
+| Player experience | Feel resourceful in a place where every useful object once belonged to someone. Find out who was promised a future and who was left behind. |
+| Audience | Players who enjoy environmental mysteries, exploration, light stealth and mechanical puzzles. No weapons required. |
+| Length | 12–15 minutes for the prologue and about 26 for Chapter 1. Allow 38–41 minutes for a first run, plus optional exploration. Validate with new players. |
 | Outside Chapter 1 | Playable time travel, combat, open-world traversal, procedural loot, crafting trees and multiple endings. |
 
-**Design status.** Everything below is proposed unless identified as a prototype fact. A decision becomes established after review. Keep the two existing builds available for comparison during preproduction.
+### Design pillars
+
+| Pillar | What the player experiences | What to cut if it gets in the way |
+|---|---|---|
+| A home worth returning to | Eli hears the faulty fan, shares breakfast and gets to enjoy the ramp before danger arrives. | Opening exposition, a survival timer at breakfast or a reward for grieving. |
+| Resourcefulness under pressure | A spanner opens a fan housing and a locker. A stone turns a patrol. A dry ledge gives time to reconsider. | Scrap quotas, weapons and mandatory precision throws. |
+| Family knowledge travels | The player uses Asha’s marks, Juma’s listening trick and Nia’s radio protocol to solve problems. | A compulsory lore screen that repeats what the player just did. |
+| Trust through evidence | Eli controls the cell and can try the cutoff himself. The professor earns one experiment. | Forced handovers, a trust meter or an early explanation of Eden’s motives. |
 
 ### What the player does
 
-**Look → choose a route → recover a useful object → use it → discover a consequence.** The bus is the first example. Its radio gives Eli a reason to search. A missing seat exposes a copper loom. At the gate that same loom restores the circuit and reveals who shut down the lab.
+**Look → choose a route → recover a useful object → use it → discover a consequence.** The bus is a complete example. Its radio gives Eli a reason to search. A missing seat exposes a copper loom. At the gate that same loom restores the circuit and reveals that research funding was suspended.
 
-Three tests for every encounter:
+### Encounter tests
 
 1. **Can the player read the danger?** Let the first drone sweep cross empty ground before it can reach Eli.
 2. **Can they change their mind?** Show the second route from the first, then let them cross between routes.
 3. **Does the object tell a story?** A corporate seal on an emergency kit reappears on the professor’s paperwork. Remove a pickup if it adds only another stop.
+
+**Progression.** The player gains access, knowledge and responsibility. The first loop turns a noise into a repair goal. The next turns a family map into a route. The last turns evidence into a choice to cooperate. Each chapter has one authored outcome. Route, pace, questions and optional memories belong to the player. There is no XP grind, cash shop or random loot economy.
 
 ## The world before the signal
 
@@ -39,7 +49,7 @@ Three tests for every encounter:
 
 ### How the city became a roof
 
-The proposed setting is Kisiwa Bay, a fictional East African port on the Indian Ocean. Locals still give directions by landmarks below the water. “Across from the cinema” means the narrow bridge between its sign and the third floor of the flats. Kids born up here call the original pavement the seabed.
+The setting is Kisiwa Bay, a fictional East African port on the Indian Ocean. Locals still give directions by landmarks below the water. “Across from the cinema” means the narrow bridge between its sign and the third floor of the flats. Kids born up here call the original pavement the seabed.
 
 | Era | What changed | What survives in play |
 |---|---|---|
@@ -105,15 +115,17 @@ On his fourteenth birthday, three months before the opening, Nia gave Eli a skat
 > **Nia**  
 > “And I still beat you.”
 
-Play this while the player spins the yellow wheel at the bench. Let the joke breathe. Save the news of her disappearance for the bottom of the ramp.
+Start the recording when Eli takes the board beside the shutter. Let the yellow wheel carry the joke into the birthday memory after the suit check. Let the joke breathe. Save the news of her disappearance for the bottom of the ramp.
 
-## Prologue — One More Run
+## Prologue
 
-**12–15 minutes before the Chapter 1 title.** The initial objective is *Get the roof fan through tonight*. No global rescue briefing. No professor portrait. Keep the time machine out of sight.
+**One More Run** · [P01–P08 greybox plan](PROLOGUE_LEVEL_DESIGN.md)
+
+**12–15 minutes before the Chapter 1 title.** The initial objective is *Get the tabletop fan through tonight*. No global rescue briefing. No professor portrait. Keep the time machine out of sight.
 
 ### 1 · The room above the sea · 0–4 minutes
 
-Open on a ceiling fan turning with one irregular click. The player can look around immediately. Hold the bent spanner against the housing to find the fault. The brush is worn through. A picture inside the cover shows the same part in a bus ventilation motor. The battery will last until dusk, so there is no real-time countdown.
+Open on the tabletop fan ticking twice and missing the third beat. The player can look around immediately. Hold the bent spanner against the housing to find the fault. The brush is worn through. A picture inside the cover shows the same part in a bus ventilation motor. The battery will last until dusk, so there is no real-time countdown.
 
 Eli opens the tin for breakfast. Three spoons rattle. He picks one up. Across the gap Rehema sends over a flatbread wrapped in yesterday’s filter bulletin.
 
@@ -154,21 +166,23 @@ Let him straighten it. Open the shutter only when the player is ready. Keep the 
 
 Lift the shutter. First uninterrupted view of the drowned city. Let the player see the two sides of the harbour, then follow the white stripe down a sunlit ramp. One push carries Eli through the first bend. Give him a small, involuntary laugh. A hand-painted sign says **NIA 0:38**. Walking is equally valid. The timer is optional and never gates progress.
 
-At the finish Eli automatically turns toward an empty crate where Nia used to sit. Hold the look for one beat and release the camera. If he rode and beat her time he starts, “You owe me—” and stops. Otherwise he sets the crate upright. Either way the ferry bell rings twice. The same two notes are on Nia’s last message. Play the radio handoff memory here.
+At the finish Eli turns toward an empty crate where Nia used to sit. Hold the look for one beat and release the camera. If he rode and beat her time he starts, “You owe me—” and stops. Otherwise he sets the crate upright. Either way the ferry bell rings twice. The same two notes are on Nia’s last message. Play the radio handoff memory here.
 
-### 3 · The last lift and the passenger window · 8–12 minutes
+### 3 · The last lift · 8–10 minutes
 
-Pass Juma’s memorial rail. Match the name on the spanner to the inscription. Straighten the wire lift beside it. A second horn sounds from the empty transit depot. Eli shelters in the old ticket booth when an ash gust rolls in. There is time to watch the school hoop disappear under a passing wake.
+At Bell Landing, match the spanner to Juma’s name on the rail. Straighten the wire lift. Return to Eli at twelve as the teacher and three children step out. Let the player search the empty cage. Record Juma’s death in the notebook. The cause of the outage stays hidden until Chapter 2. Release control of the camera before the player walks away.
+
+### 4 · The fish on the map · 10–15 minutes
+
+The ash horn sounds. Cross the school court to the newly exposed booth. The player can see a school hoop disappear under a passing wake. The booth is safe to explore.
 
 At the booth, pull down a damaged sunblind. Four brief sounds return from the evacuation six weeks ago. The ticket punch clicks twice. Nia says, “There are three of us.” The door hisses. Asha hits the glass. Show the remembered window reflected over today’s empty stop. Keep the scene captioned and skippable.
 
 > **Eli, recording today’s check-in** · “Day forty-two. Dad’s spanner finally fits something. I’m trying the depot, Nia. Same time tonight.”
 
-### 4 · The fish on the map · 12–15 minutes
-
 The player opens the family’s tool locker with the spanner. Inside is Asha’s folded maintenance map. Nia marked **Depot 7** and wrote **Check the dispatch log** when she passed through the booth on her last shift. The ferry crew could not open the flooded locker. Eli has Dad’s spanner. One corner is missing. Through the booth window, the player can align the printed mast with the real red mast and find the orange bus. Offer automatic alignment and a text route.
 
-A child across the channel calls for Eli to do the ramp again. He holds up one finger. The player chooses when to walk through the depot door. Save the map and board, fade the street sound under two radio clicks, then show **THE LAST TOMORROW · Chapter 1 · The Signal**.
+A child across the channel calls for Eli to do the ramp again. He holds up one finger. The player chooses when to walk through the depot door. With the map and board already saved, fade the street sound under two radio clicks, then show **THE LAST TOMORROW · Chapter 1 · The Signal**.
 
 ### Mandatory information and optional depth
 
@@ -180,13 +194,13 @@ Before the title, players should know Eli’s age, what happened to his father, 
 
 | Character | What they want | How the player learns it |
 |---|---|---|
-| Eli, 14 | Repair the roof fan, get proof that his family survived and decide who can help him. | He records a message every evening. His idea of home slowly expands beyond the room with the aerial. |
+| Eli, 14 | Repair the tabletop fan, get proof that his family survived and decide who can help him. | He records a message every evening. His idea of home slowly expands beyond the room with the aerial. |
 | Professor Micheal | Use his last working ring to expose the decision that condemned the city. He fears Eli will walk away if he admits his role. | He handles a cancellation order calmly, then folds a second receipt to hide his signature. |
 | Project Eden’s sponsors | Keep control of a shrinking network of powered shelters. Their public argument is that opening every intake would overwhelm it. | Follow identical inventory numbers from public emergency stores to private reserves. A maintenance log gives the player evidence to challenge the capacity claim. |
 
-**Writing note.** Use “Micheal” from the original pitch for this draft. The current build says “Michael”. Confirm the spelling before recording dialogue.
+**Naming.** Use Professor Micheal in design, captions and future dialogue, following the original pitch. The older prototype spells it Michael.
 
-### Proposed campaign arc — spoilers
+### Campaign arc — spoilers
 
 | Chapter | Place and player action | Reveal or consequence |
 |---|---|---|
@@ -216,7 +230,7 @@ Let the player trace the reserve line back to the 2026 workshop on Asha’s map.
 
 This gives the first trip a concrete job. Recover the original public override design and leave a mechanical fallback for the ferry crews. In the last chapter a lift rises through the dark with **everyone** aboard, including the operator. Eli watches until the last person steps off.
 
-**Continuity rule for review.** Preserve Juma’s death in the history Eli remembers. The workshop plans for the second wheel are recovered by Asha’s crew during the 2230 emergency, after his death. The crew can retrofit surviving lifts now. Show the recovery date on their work order. No promise that the trip can resurrect him.
+**Continuity rule.** Preserve Juma’s death in the history Eli remembers. The workshop plans for the second wheel are recovered by Asha’s crew during the 2230 emergency, after his death. The crew can retrofit surviving lifts now. Show the recovery date on their work order. No promise that the trip can resurrect him.
 
 ### Time-travel rules
 
@@ -224,24 +238,32 @@ This gives the first trip a concrete job. Recover the original public override d
 - Eli and small items inside the ring retain their history. The rest of the world changes on arrival at the next anchor. Show one familiar landmark before and after each intervention.
 - A voice can travel back along a recorded radio frequency for a few seconds. Eli must hear the warning before he learns how to send it. The message survives the final shutdown.
 - Passage consumes a stored charge. A successful crossing commits the chapter’s authored change. A failed puzzle or player death never spends a charge. No free rewind.
-- **Continuity check before scripting Chapter 2:** establish why the 2026 network shares the ring’s frequency, where each return charge comes from and which evidence Eli carries through.
+
+The municipal test pulse established a reference clock that the later ring uses for addressing. Keep the 2026 workshop schematic and the 2091 log consistent. Chapter 2 production must specify the charge source for each return and the exact evidence manifest before any playable crossing is built.
 
 ## Chapter 1
 
 ### Level flow
 
-```text
-Home → ferry ramp → ticket booth → map [save 0] → CHAPTER TITLE
-Depot 7 → orange bus [save 1] → first shot → junction
-                               ├── upper catwalk ──┬── locker ──┐
-                               │                 ladder         ├→ relay [save 2]
-                               └── pump house ─────┴── cabinet ─┘       ↓
-                                                                    checkpoint
-                                                                         ↓
-Ring ← observation bay ← generator ← professor and ledger ← lab [save 3]
+```mermaid
+flowchart TD
+    A[Orange bus · Save 1] --> B[Mirror shot]
+    B --> C[Upper landing]
+    B --> D[Pump landing]
+    C <-->|Ladder| D
+    C --> E[Locker]
+    D --> F[Cabinet]
+    E --> G[Mast · Save 2]
+    F --> G
+    G --> H[Relay and lift]
+    H --> I[P-3 · Save 3]
+    I --> J[Recording and receipt]
+    J --> K[Repeater and cutoff]
+    K --> L[Loan and three stations]
+    L --> M[Warning and call home]
 ```
 
-Both routes converge at the mast. Put the ladder before both caches, with safe cover at each landing. The storyboard’s rooftop establishing shot now belongs to the prologue. Frame two opens the chapter proper.
+The ladder joins safe landings before either cache. The first kit supplies both required parts. A player who returns via the other cache can refill there once.
 
 ### The route to Micheal
 
@@ -263,7 +285,7 @@ Both routes converge at the mast. Put the ladder before both caches, with safe c
 > *A long pause. Paper sliding across a desk.*  
 > **Micheal** · “Then you know where the blue line ends.”
 
-The radio cuts out. Eli wants the passenger records. The player already has the brush and could go home. Give them time to mark P-3 and send Rehema a short route update. The next objective reads **Find out where Mum’s bus went**. The time machine is still a secret.
+The radio cuts out. Eli wants the passenger records. The player has the brush by the time they leave the bus. Give them time to mark P-3 and send Rehema a short route update. The next objective reads **Find out where Mum’s bus went**. The time machine is still a secret.
 
 **Map behaviour.** The paper map is always recoverable from the notebook. The dispatch strip completes the route even if picked up before tuning. Tap each landmark for an accessible text direction and a sketch. Mirror the fish symbols in the world. If a player gets lost, offer a bearing to the last known landmark. The paper never predicts enemy positions.
 
@@ -309,59 +331,29 @@ The console displays the first anchor, 2026. A second signal cuts across it, und
 
 Cut there. The discovery has changed where he is willing to sleep. He still has his board, his mother’s map and the brush for the fan.
 
-
 ## Rules
 
 ### What changes from the prototype
 
 The [current game](../src/main.js) requires a beacon, 12 scrap, three cells, four data fragments and a keycard. Its professor explains Eden’s selection program in the lab. Saves last for the session. The [browser regression test](../tests/gameplay.py) uses scripted positioning.
 
-For the next design test, replace the compulsory scavenger checklist with **one loom, one fuse and one cell**. Replace the early explanation of Eden with the disputed signature. Keep the three-station puzzle, the unknown temporal signature and the 2026 destination. Keep the old test for the prototype until the new rules are approved.
+For the next design test, replace the compulsory scavenger checklist with **one loom, one fuse and one cell**. Replace the early explanation of Eden with the disputed signature. Keep the three-station puzzle, the unknown temporal signature and the 2026 destination. Keep regression coverage for the old build separate.
 
-### Skateboard and stones
+### Critical path contracts
 
-| Action | Proposed behaviour | Limit or fallback |
+| Phase | Required | Optional or recoverable |
 |---|---|---|
-| Ride | Mount on dry, broad ground. Push to gain speed, coast downhill and brake before curves. The yellow wheel clicks once per turn. | Walking reaches every required area. At stairs, deep water or the lab threshold, give a dismount cue and attach the board to Eli’s pack. Never lose the gift on failure. |
-| Choose silence | Carry the board past patrols. Riding on metal makes a drone investigate within 12 m. | Show a sound-radius icon before committing to noisy surfaces. A sound alone cannot trigger a shot. |
-| Aim and throw | Carry three stones. Hold aim for a short arc with a landing marker, release to throw up to 12 m. Allow tap-to-aim and cancel. | Refill from rubble at cover. A stone hitting a drone cannot destroy it. A missed or cancelled throw cannot lock progression. |
-| Investigate | Metal draws an idle drone within 15 m for five seconds, concrete within 8 m for three, water within 5 m for two. | A drone that sees Eli prioritises him. Break line of sight before throwing. Use a distinct sound and caption when it returns to patrol. |
+| Home to booth | Diagnose the fan, take breakfast and board, seal suit, complete the crate and rail scenes, lower the blind, align the map. | Walking, assisted skating and manual skating lead to the same door. A skipped memory still records essential facts. |
+| Bus to gate | Keep the brush for home. Recover the loom and complete the map. Tune the bus radio. Take one kit. Repair the relay. | Throw stones or wait. Cross between routes before the caches. Keep the cell for the ring. |
+| Lab | Check the recording and signatures, restore contact, test the cutoff, consent to one loan, match the three stations and call home. | Ask questions in any order. Leave and return. Retry the sequence without losing anything. |
 
-### Survival and stealth
-
-Starting values for the first greybox. Tune them after watching players.
-
-| System | Starting rule | Feedback and recovery |
-|---|---|---|
-| Filter | 100 units. Lose 4 per second only inside marked contamination. Each mandatory crossing should take at most 10 seconds at walking speed. | Breathing and a segmented icon warn at 40 and 15. Clean-air stations restore 10 per second. Reading a document pauses hazards. |
-| Upper route | One eight-second drone cycle and two full-height pieces of cover. A visible target takes two continuous seconds to lock. Solid cover breaks line of sight. | Give the cone a moving boundary and caption the lock tone. Crouching behind cover hides Eli. Crouching in the open still exposes him. |
-| Checkpoint | Repeat the familiar scan while the player approaches the relay. A lock costs 35 filter units, then grants three seconds of protection. | Flash the seal indicator and point toward cover. Disable the checkpoint drone when the gate opens. |
-| Failure | At zero, return to the latest safe checkpoint with a full filter. | Retain earned items and completed repairs. Never respawn in a scan cone. Count retries separately for each route. |
-
-### Inventory, interaction and checkpoints
-
-- Highlight an object only when visible and within roughly 2 m. Show one action at a time. Support interaction from either camera without reaching through walls.
-- Taking a kit grants the fuse and cell together. Set a permanent kit-found flag. The other cache now holds an optional filter refill, even after parts have been spent.
-- The relay checks the radio, loom, fuse and reserved cell before consuming the loom and fuse together. Keep the cell for the lab. Repeated interaction with the repaired relay cannot consume anything.
-- Save 0 follows the map at the booth. Save 1 follows the radio, map strip, brush and loom at the bus. Save 2 occurs behind safe cover at the relay approach with the complete kit. Save 3 follows entry to the lab. Retain the recording, repeater and loan state after use. The first harmless shot plays once per session.
-- For the first test, keep progress in memory. Show “Progress lasts until you close or reload this tab.” Offer a confirmed restart. Decide on persistent storage before wider playtesting.
-- Before Save 0, return to the last safe landing. After Save 0, use the latest checkpoint. Preserve all story items, Nia’s radio, gate state, board and collected kit. Recharge the filter on recovery.
-
-### Temporal core puzzle
-
-| Station | Clue | Confirmation |
-|---|---|---|
-| Generator | One low pulse and a single bar | First cable lights toward the observation bay. |
-| Observation | Two middle tones and two bars | Window shutters open to show the ring. |
-| Core | Three high tones and three bars | The machine draws power and displays its destination. |
-
-Allow unlimited clue replays. A wrong input resets only the sequence. After two failed attempts, offer a slow replay with numbered captions. A voluntary cutoff before success safely resets the pulses and preserves the cell. After success, lock all three stations and allow the closing transmission to be replayed from the ending screen.
+Use the [mechanics and recovery rules](GAMEPLAY_MECHANICS.md) for the exact gates. A normal prologue has no hostile patrol, compulsory race or damaging ash. The first shot occurs after the bus. The first chapter ends before anyone crosses.
 
 ## Presentation
 
 ### Art and environment
 
-One proposed East African coastal city, seen at three elevations. Choose a precise location and collect local architectural references before naming it. The images in the storyboard are concept targets. The public builds are technical references.
+Kisiwa Bay has three playable elevations. Follow the coastal realism of the [character studies](CHARACTERS.md), the [repair room](home/HOME.md) and the later Blender camera studies. Preserve worn plaster, patterned cloth, timber, practical repairs and clear silhouettes. The harbour backdrop is a composition reference. Moving cameras need parallax and collision checks before the final environment is accepted.
 
 | Space | Visual language | What the player must spot |
 |---|---|---|
@@ -373,67 +365,45 @@ One proposed East African coastal city, seen at three elevations. Choose a preci
 
 **Micheal.** Greying beard, repaired lab coat and one scorched cuff. He looks at the papers before answering Eli. Use a pause and a folded receipt to convey unease.
 
-**Art needed before construction.** Review a character turnaround for Eli, his first-person hand poses, Micheal’s expressions, the roof repair room, the family map, Nia’s board, the bus interior, an overhead fork layout, and a grey-value study of the ring. Include a scale figure and a camera position on each environment sheet.
+**Camera and staging.** First person is the starting view. In third person the bench must show both the spanner and fan, switching shoulders if necessary. Frame the bread from the balcony opening. Keep the board beside the shutter until pickup and preserve the single yellow wheel. For the room use the tabletop fan, matching the Blender workbench. Studio poses guide proportions. Test the actual player controller in grey geometry.
 
 ### Controls, HUD and sound
 
-| Action | Desktop target | Touch target |
-|---|---|---|
-| Move and look | WASD or arrows, mouse look. Up moves forward. | Left stick, right drag |
-| Sprint, jump, crouch | Shift, Space, X | Sprint toggle, jump, crouch |
-| Inspect or use | E | Context button |
-| Change camera | C | Camera toggle |
-| Board and brake | B to mount or carry, S to brake while riding | Board toggle and brake |
-| Stone | Hold right mouse to aim, release to throw, X to cancel while aiming | Aim, throw and cancel buttons |
-| Map and family notebook | M | Folded map icon |
-| Pause | Escape | Pause button |
-
-Keep collision, interaction and detection tied to Eli. Pull the follow camera inward near walls. Preserve facing when switching views. Offer reduced camera motion, adjustable sensitivity and captions. The target HUD arrangement is:
-
-```text
-[Current objective on change]                [Filter when at risk]
-
-                       [Aim point]
-                 [Use • Tune radio]
-
-[New item briefly]                          [Threat direction]
-```
-
-Show a compact inventory on demand with the purpose of each item. Provide separate speech, effects and ambience controls. Use the two-note bus horn, scanner pitch and the ring’s pulse as recurring cues. Make every required clue solvable with the sound muted and with colour cues removed.
+Use the [input table](GAMEPLAY_MECHANICS.md#inputs) for keyboard, mouse and touch. Show one contextual prompt, objective changes, a filter warning when at risk and a directional threat indicator. Put family, equipment and route details in the notebook. Keep the screen clear after the clasp and the unanswered taps. Caption sounds, distinguish recordings from replies and pair each colour cue with shape or text. Provide separate speech, effects and ambience levels.
 
 ### Browser and comparison builds
 
 - [Ashen · The Deluge](https://the-last-tomorrow-ashen.vercel.app/) explores reflective floodwater and low haze. [Blender · The Wasteland](https://the-last-tomorrow-blender.vercel.app/) explores dusty backlight and torn awnings.
 - Both play in Three.js with Rapier physics. These builds compare art direction and asset workflows. They do not isolate native renderer performance. See the [Ashen pipeline](ASHEN_PIPELINE.md).
 - For a fair asset test, match camera, geometry budget, input path, lighting and resolution. Record authoring time, download bytes, load time, median and slowest 5% frame times. Compare the same 60-second walk on the same device.
-- Proposed baseline is 30 fps at 1280 × 720 on a named test device still to be chosen. Reduce reflection resolution, fog samples and post-processing first. Check that hazards and route markers remain legible on the lowest setting.
+- The target is 30 fps at 1280 × 720 on a named test device still to be chosen. Reduce reflection resolution, fog samples and post-processing first. Check that hazards and route markers remain legible on the lowest setting.
 
 ## Build plan
 
-Review each block before expanding scope. A greybox means playable, untextured geometry used to test distances and decisions.
+The first production task is a playable untextured route. Earlier renders and prototypes establish references. Test distances, decisions and recovery before commissioning further final assets.
 
 | Block | Deliverable | Exit test |
 |---|---|---|
-| 0 · Preproduction | Approve this brief, four prologue sequences, six chapter beats, route map, visual sheets and interface sketches. | Resolve the first four decisions below. No gameplay changes in this draft. |
+| 0 · Design baseline | This GDD, mechanics, eight prologue spaces, character sheets and 24 storyboard shots. | Trace every required fact to an action and every gate to a recovery path. |
 | 1 · Home to finish line | Fan, pulley dialogue, gift recording, suit check, ramp, empty crate and radio handoff. | Four of five new players can name Eli’s age, the gift giver and the repair goal. Test walking and skating in both cameras. |
 | 1B · Map to radio | Memorial, memory, map, bus and dispatch strip. | Players explain why Eli lives alone and find P-3 on the map without an objective arrow. |
-| 2 · Fork and relay | First shot, stone lure, two routes, crossover, scan, filter, kit and gate. | Finish upper, lower and both crossover paths. Retry after each pickup and repair. No lost or duplicated parts. |
-| 3 · Complete greybox | Recording, professor, repeater, cutoff, node puzzle and ending. | Finish without teleporting. Recover from an incorrect sequence. Explain the discrepancy in the ledger. |
-| 4 · Finished sample | Bring the bus stop alone to final art, lighting, animation and sound quality. | Compare against shot 2, check both cameras and record performance on the agreed device. |
+| 2 · Fork and relay | First shot, stones, alternative routes, ladder, kit and relay. | Finish upper, lower and both crossover paths. Retry after each pickup and repair. No lost or duplicated parts. |
+| 3 · Complete greybox | Recording, professor, repeater, cutoff, station puzzle and ending. | Finish without teleporting. Recover from an incorrect input. Explain the discrepancy in the ledger. |
+| 4 · Vertical slice | Orange bus through first drone escape. Include the radio interruption, salvage, first shot, sound lure, fallback and recovery. | Review a continuous run with final character motion, art, HUD and sound. Repeat on touch and desktop, both cameras, captions only. Measure frame time and loading. |
 | 5 · Chapter production | Finish the remaining zones one at a time. | Capture a continuous run, review matched screenshots, check touch controls and captions, and approve a preview before release. |
 
 ### Playtest protocol
 
-Begin with no instructions beyond the fan objective. After the title ask why Nia went alone, who helped Eli and what the two taps mean. After the lift record ask what Eli hopes he can change. After the first shot ask how they would move the drone. At the cutoff ask what Eli has agreed to and whether they believe Micheal. Record time to radio, first route, switches, detections, retries, puzzle attempts, total time and where help was requested. Ask what they think happened to the funding, what they believe the warning means and which landmark they remember. Treat all timings above as hypotheses. Record results separately from proposed targets.
+Begin with no instructions beyond the fan objective. After the title ask why Nia went alone, who helped Eli and what the two taps mean. After the memorial ask why Juma stayed at the wheel. After the first shot ask how they would move the drone. At the cutoff ask what Eli has agreed to and whether they believe Micheal. Record time to radio, first route, switches, detections, retries, puzzle attempts, total time and where help was requested. Ask what they think happened to the funding, what they believe the warning means and which landmark they remember. Treat all timings above as hypotheses. Record results separately from proposed targets.
 
 ## Decisions
 
-| Review point | Recommendation | Alternative and impact |
-|---|---|---|
-| 1 · Location | Fictional East African coastal city | A named city requires accurate landmarks, transit and local history references. |
-| 2 · Chapter ending | Eli hears his own warning. Delay the selection revelation. | A stranger reads evacuation names. This brings the conspiracy forward and removes the need for a voice loop. |
-| 3 · Level structure | Two routes with an equal kit | Retain the full salvage quota for a longer search. Rebalance availability so missing one cache cannot block the chapter. |
-| 4 · Story direction | Eden protects private reserves. Eli restores public access. | Deliberate extermination would need distinct evidence, motives and a different final confrontation. |
-| 5 · Production details | Confirm professor spelling, baseline device, save policy and touch scope before the finished sample. | Revisit controls and memory budgets if mobile becomes the primary platform. |
+| V1.0 decision | Consequence |
+|---|---|
+| Kisiwa Bay, fictional East African port | Keep the world geography and cultural details coherent. Arrange local review before dialogue recording. |
+| Asha and Nia were together yesterday | The recording proves recent survival. It cannot reveal their current location. |
+| Eden protects private reserves | The player uncovers deliberate exclusion through evidence. The opening leaves motive unresolved. |
+| Limited cooperation | The ending needs a voluntary cell loan, Eli’s own warning and Rehema’s reply. |
+| Desktop and touch, session-only greybox | Confirm reference hardware, persistent saves and mobile performance before a wider release. |
 
-**Next review.** Check the family memories, the missed call and the delayed discovery of Eli’s fallback design. Decide whether the family recording should confirm both survivors this early, whether the evacuation separation feels credible and whether Micheal has earned a single test. Stage the room, the ramp and the empty crate first. Keep the existing builds unchanged until approval.
+**Change control.** Record changed behaviour in the mechanics document, adjust affected spaces and tests, and update this baseline if the player promise changes. Report actual playtest results separately. Chapters 2–4 establish narrative continuity only. They are outside the first production scope.
