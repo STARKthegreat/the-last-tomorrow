@@ -32,7 +32,7 @@ Keep a 1.5 m clear indoor path and 1.2 m minimum door opening. Use a single coll
 
 **01** Start within two steps of the bench, slightly off-axis. Give immediate look control. A tabletop fan ticks twice and misses the third beat. The blades visibly hesitate. Caption the rhythm. After the first cycle show *Get the tabletop fan through tonight*. A tide report and a neighbour asking for a washer can continue under movement.
 
-**02** Focus the bent 10 mm spanner and fit it behind the housing in one use. Show the worn carbon brush beside the bus motor drawing inside the lid. Eli keeps Juma’s tool. Change the objective to *Find a matching brush before dusk*. There is no countdown. Keep the brush socket empty until Chapter 1 supplies the part.
+**02** Focus the bent 10 mm spanner and fit it behind the housing in one use. Show the worn carbon brush beside the bus motor drawing inside the lid. Eli keeps Juma’s tool. Keep *Fix the air filter before nightfall* pinned. Ask Rehema where to find a matching brush. The clock indicates urgency. Late players can still complete the repair. Keep the brush socket empty until Chapter 1 supplies the part.
 
 **Gate and recovery.** The pulley rings once diagnosis is committed. If the player heads straight for the shutter, let the fan stall loudly and show the bench verb. Return to the clear floor by the bed. Reusing the cover shows the drawing. Verify it can be read in chase view without the pack obscuring it. M01–M02.
 
@@ -111,7 +111,7 @@ Keep a 1.5 m clear indoor path and 1.2 m minimum door opening. Use a single coll
 
 | Ask after the title | Evidence the route worked |
 |---|---|
-| What was Eli trying to fix, and where will he look? | Fan brush, orange bus. |
+| What was Eli trying to fix, and where will he look? | Home air filter, orange bus. |
 | How old is he, and who made the board? | Fourteen, Nia. |
 | Who checks on him and why stay on the roof? | Rehema, reach of the aerial. |
 | Why did Nia leave him behind, and what do two taps mean? | One pass, a station at home, “I hear you.” |

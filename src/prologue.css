@@ -229,3 +229,45 @@ section {
     margin: 6px 0 10px;
   }
 }
+#mission {
+  font: bold clamp(17px, 2vw, 26px) Georgia;
+  margin-top: 4px;
+}
+#air {
+  font: 12px monospace;
+  color: #ffe2b3;
+  margin-top: 4px;
+}
+#goal {
+  font: 15px system-ui;
+}
+header {
+  height: 172px;
+  padding-top: 16px;
+}
+#stats {
+  top: 134px;
+}
+@media (max-width: 760px), (pointer: coarse) {
+  header {
+    padding: 9px 10px;
+    height: 145px;
+  }
+  nav {
+    top: 102px;
+    right: 6px;
+  }
+  #stats {
+    top: 102px;
+    left: 6px;
+    font-size: 10px;
+    padding: 4px;
+    max-width: 126px;
+  }
+  #goal {
+    font-size: 13px;
+  }
+  #air {
+    font-size: 11px;
+  }
+}

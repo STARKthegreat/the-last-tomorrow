@@ -95,9 +95,9 @@ Use distance from impact to drone. A new valid sound can redirect an investigati
 | First cache | Either locker or cabinet | Grant fuse and cell together. Set kitTaken. Other cache offers one refill to 100. Leave refill available if full. |
 | Relay approach | Complete kit and bus actions | Save 2 at safe cover. Preserve route switches. |
 | Repair | Radio, loom, fuse, cell and gate still shut | Spend loom and fuse together. Reserve cell. Open gate, disable guard and reveal suspension notice. |
-| Enter lab | Gate open | Save 3. Keep brush, cell and family objects. |
+| Enter lab | Gate open | Save 3. Keep the repaired filter state, cell and family objects. |
 
-A closed gate names the missing step. Both caches consult kitTaken even after repairs. A second repair returns the open state. Never consume the brush at the relay.
+A closed gate names the missing step. Both caches consult kitTaken even after repairs. A second repair returns the open state. Only installation at home consumes the brush. Keep the dispatch strip. The repair completes once the player switches the motor on and hears three steady beats. The playtest ends here. In the full chapter resume unfinished bus actions without respawning the brush.
 
 ## M09 · Cooperation and the core
 

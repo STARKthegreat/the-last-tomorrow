@@ -9,7 +9,7 @@ export function route(s, x = 0) {
     tail = Math.max(0, s - 88);
   const pos = V(
     50 * (1 - Math.cos(a)) + tail * Math.sin(a) + x * Math.cos(a),
-    -9 * clamp(s / 168, 0, 1),
+    -9 * clamp(s / 168, 0, 1) - 3 * clamp((s - 192) / 30, 0, 1),
     -Math.min(s, 48) - 50 * Math.sin(a) - tail * Math.cos(a) + x * Math.sin(a),
   );
   return { a, pos };
@@ -172,7 +172,7 @@ export function build(canvas) {
   for (let i = 0; i < 170; i++) {
     const x = rand() * 260 - 110,
       z = rand() * -250 + 25;
-    if (x > -10 && x < 98 && z > -180) continue;
+    if (x > -10 && x < 180 && z > -260) continue;
     const h = 5 + rand() * 29,
       w = 6 + rand() * 9;
     box(x, h / 2 - 13, z, w, h, 9, [0x667577, 0x948a7c, 0x56676a][i % 3]);
@@ -226,7 +226,7 @@ export function build(canvas) {
   end.rotation.y = -0.8;
   box(0, -0.16, -7, 8, 0.32, 14, stone, end);
   box(0, 0.018, -0.18, 6, 0.03, 0.35, white, end);
-  box(0, 0.5, -13.9, 8, 1, 0.15, green, end);
+
   for (const x of [-4, 4]) box(x, 0.5, -7, 0.15, 1, 14, green, end);
   for (let i = 0; i < 6; i++)
     box(0.6, 0.09 + i * 0.134, -6, 1.1, 0.12, 0.85, 0x884525, end);
@@ -235,8 +235,173 @@ export function build(canvas) {
   box(-1.5, 1.52, -6, 0.12, 3, 0.12, iron, end);
   box(-1, 3, -6, 1.1, 0.12, 0.12, iron, end);
   mesh(new T.CylinderGeometry(0.16, 0.33, 0.46), ochre, -0.62, 2.72, -6, end);
-  const ep = route(178).pos;
-  sign("BELL LANDING", ep.x, -7, ep.z, 4, -0.8);
+  const ep = route(190).pos;
+  sign("BELL LANDING", ep.x, -5.1, ep.z, 4, -0.8);
+  // The switchback descends from the memorial to the exposed school court.
+  function platform(s, x = 0, parent = fixed) {
+    const g = group(parent, ...route(s, x).pos.toArray());
+    g.rotation.y = -0.8;
+    return g;
+  }
+  function label(s, x, y, text, w) {
+    const p = route(s, x).pos;
+    sign(text, p.x, p.y + y, p.z, w, -0.8);
+  }
+  const memorial = platform(187);
+  box(0, -0.16, 0, 7, 0.32, 10, stone, memorial);
+  for (const side of [-1, 1]) {
+    box(3.4 * side, 0.5, 0, 0.12, 1, 10, green, memorial);
+    box(3.4 * side, 1.02, 0, 0.18, 0.1, 10, ochre, memorial);
+    box(side * 2.95, 2, -3, 0.22, 4, 0.22, iron, memorial);
+  }
+  box(0, 3.9, -3, 6, 0.26, 0.26, iron, memorial);
+  const shrine = platform(190, 1.05);
+  box(0, 0.44, 0, 1.4, 0.88, 0.66, green, shrine);
+  box(0, 0.9, 0, 1.5, 0.1, 0.72, ochre, shrine);
+  label(189.65, 1.05, 0.6, "JUMA 2228", 1.28);
+  for (const i of [-1, 1])
+    box(i * 0.39, 1.26, 0, 0.04, 0.63, 0.04, ochre, shrine);
+  const wire = platform(190, 1.05, scene);
+  const crossbar = box(0, 1.58, 0, 0.83, 0.044, 0.05, ochre, wire);
+  for (let i = 0; i < 4; i++) {
+    const h = i === 0 ? 0.35 : 0.21;
+    cyl(i * 0.17 - 0.25, 0.95 + h / 2, 0, 0.04, h, iron, shrine);
+    mesh(new T.SphereGeometry(0.054), ochre, i * 0.17 - 0.25, 1 + h, 0, shrine);
+  }
+  const slope = platform(207);
+  slope.rotation.order = "YXZ";
+  slope.rotation.x = -Math.atan(0.1);
+  box(0, -0.15, 0, 5, 0.3, 30.2, stone, slope);
+  box(0, 0.015, 0, 0.13, 0.02, 30.2, white, slope);
+  for (const side of [-1, 1]) {
+    box(side * 2.46, 0.5, 0, 0.1, 1, 30.2, green, slope);
+    for (let i = -14; i <= 14; i += 3)
+      box(side * 2.43, 0.55, i, 0.13, 1.11, 0.14, iron, slope);
+  }
+  const court = platform(234);
+  box(0, -0.14, 0, 14, 0.28, 24, 0x486561, court);
+  for (const i of [-1, 1]) {
+    box(5.6 * i, 0.01, 0, 0.09, 0.016, 21, white, court);
+    box(0, 0.01, 10.45 * i, 11.2, 0.016, 0.09, white, court);
+    const goal = platform(234, i * 7.6);
+    box(0, 0.26, 0, 1.9, 1.22, 0.1, stone, goal);
+    mesh(
+      new T.TorusGeometry(0.4, 0.035, 8, 24),
+      rust,
+      0,
+      0.1,
+      0.46,
+      goal,
+    ).rotation.x = Math.PI / 2;
+    for (let j = 0; j < 5; j++) {
+      box(
+        8.3 * i,
+        2.6,
+        j * 4 - 8,
+        3.15,
+        0.13,
+        3.85,
+        j % 2 ? rust : ochre,
+        court,
+      ).rotation.z = i * 0.15;
+      box(7.28 * i, 0.87, j * 4 - 8, 0.1, 3.3, 0.1, iron, court);
+    }
+  }
+  box(0, 0.02, 0, 11.2, 0.01, 0.1, white, court);
+  mesh(
+    new T.TorusGeometry(2.2, 0.047, 8, 40),
+    white,
+    0,
+    0.02,
+    0,
+    court,
+  ).rotation.x = Math.PI / 2;
+  box(0, 0.025, 0, 0.14, 0.02, 24, white, court);
+  // Ticket platform, open on the walking side.
+  const booth = platform(249);
+  box(0, -0.15, -9, 7, 0.3, 24, stone, booth);
+  box(0, 3, 0, 6.6, 0.17, 6.2, green, booth);
+  for (let i = -5; i <= 5; i++)
+    box(i * 0.58, 3.12, 2.8, 0.58, 0.1, 1, i % 2 ? white : rust, booth);
+  for (const side of [-1, 1])
+    for (const z of [-2.6, 2.6])
+      box(side * 3, 1.5, z, 0.13, 3, 0.13, iron, booth);
+  box(1.83, 0.45, 1.6, 2.26, 0.9, 0.43, green, booth);
+  label(247.15, 1.8, 0.55, "TICKETS", 1.83);
+  label(246, 0, 2.67, "DEPOT 7", 2.2);
+  const blind = box(
+    0,
+    0,
+    0,
+    2.22,
+    1.65,
+    0.06,
+    stone,
+    platform(247.4, 1.83, scene),
+  );
+  box(0, -0.79, 0, 2.28, 0.08, 0.09, ochre, blind);
+  box(-1.86, 0.89, -0.85, 2, 1.78, 0.58, green, booth);
+  label(249.54, -1.86, 1.44, "TOOLS", 1.45);
+  box(-1.08, 1, -0.51, 0.16, 0.13, 0.12, ochre, booth);
+  for (const i of [-1, 1]) box(i * 2.22, 1.8, -4, 0.27, 3.6, 0.28, iron, booth);
+  box(0, 3.56, -4, 4.6, 0.3, 0.28, ochre, booth);
+  const gate = box(0, 1.6, 0, 4.2, 3.2, 0.15, green, platform(253, 0, scene));
+  const bus = platform(263);
+  box(0, 1.67, 0, 6, 2.52, 2.55, 0xe9691e, bus);
+  for (let i = -2; i <= 2; i++)
+    box(i * 1.13, 2.12, 1.29, 1.03, 1.02, 0.08, iron, bus);
+  for (const side of [-1, 1])
+    cyl(side * 1.88, 0.55, 1.14, 0.55, 0.36, iron, bus).rotation.x =
+      Math.PI / 2;
+  box(0, 1, 1.33, 1.5, 0.83, 0.09, iron, bus);
+  for (let i = 0; i < 6; i++)
+    box(0, 0.73 + i * 0.11, 1.39, 1.35, 0.04, 0.05, stone, bus);
+  label(261.6, 0, 2.12, "07", 0.9);
+  // Buildings stand in the water on either side of the old transit line.
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < 11; i++) {
+      const block = platform(186 + i * 11, side * (16 + rand() * 13));
+      const h = 2 + rand() * 10;
+      box(0, h / 2 - 2, 0, 9, h, 8, i % 2 ? stone : 0xaa7653, block);
+      box(0, h - 2, 0, 9.5, 0.24, 8.4, green, block);
+      cyl(1, h - 1.15, 2, 1.16, 1.65, iron, block);
+      for (let floor = h - 3.4; floor > -1; floor -= 2.7) {
+        for (let j = -1; j <= 1; j++) {
+          box(j * 2.6, floor, 4.02, 1.7, 1.4, 0.08, iron, block);
+          box(-side * 4.52, floor, j * 2.5, 0.1, 1.5, 1.75, iron, block);
+        }
+        box(-side * 4.9, floor - 0.9, 0, 1, 0.15, 8, stone, block);
+      }
+    }
+    for (let i = 0; i < 4; i++) {
+      const pier = platform(224 + i * 11, side * 10.5);
+      box(0, 0.06, 0, 1.8, 0.6, 5, i % 2 ? green : rust, pier);
+      box(0, 0.42, 0, 1.9, 0.13, 5.2, white, pier);
+      box(0, 0.5, 0, 1.6, 0.1, 4.6, iron, pier);
+      box(0, 0.98, 1, 1.43, 0.95, 1.55, ochre, pier);
+      box(0, 1.16, 1.8, 1.3, 0.44, 0.08, iron, pier);
+    }
+    const depot = platform(261, side * 3.4);
+    box(0, 0.42, 0, 0.14, 0.84, 18, green, depot);
+    for (let j = -7; j < 9; j += 3)
+      box(0, 0.54, j, 0.17, 1.08, 0.17, ochre, depot);
+  }
+  for (let j = -4; j <= 4; j++) {
+    const shed = platform(297, j * 9);
+    box(0, 4, 0, 8.9, 10, 12, stone, shed);
+    box(0, 6, 6.01, 8.6, 3, 0.1, iron, shed);
+    box(0, 9, 0, 9, 0.3, 13, rust, shed);
+  }
+  label(290, 0, 6, "KISIWA BAY", 8);
+  const mast = platform(273);
+  for (let j = 0; j < 14; j++)
+    cyl(0, j * 1.7, 0, 0.54 - j * 0.025, 1.7, j % 2 ? white : rust, mast);
+  // Housing and duct make the tabletop fan's role in the filter visible.
+  box(-2.84, 1.47, 2, 0.22, 1.02, 1.07, green);
+  cyl(-2.81, 2.44, 2, 0.14, 1, iron);
+  sign("AIR FILTER", -2.68, 2.08, 2, 0.8, Math.PI / 2);
+  const lamp = box(-2.65, 1.1, 2.41, 0.08, 0.12, 0.12, rust, scene);
+  lamp.material = lamp.material.clone();
   // Batch static geometry by material.
   fixed.updateMatrixWorld(true);
   for (const mat of mats.values()) {
@@ -253,6 +418,10 @@ export function build(canvas) {
   }
   scene.remove(fixed);
   return {
+    blind,
+    gate,
+    crossbar,
+    lamp,
     renderer,
     camera,
     scene,

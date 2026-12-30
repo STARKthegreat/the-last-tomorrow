@@ -12,7 +12,7 @@ with sync_playwright() as pw:
     p.on("console",lambda m: print(m.text[:150]) if m.type=="error" else None)
     p.add_init_script("""for (const name of ["drawElements","drawArrays"]) {const proto=WebGL2RenderingContext.prototype, draw=proto[name]; proto[name]=function(...args){if(!window.skipDraw)draw.apply(this,args)}}
     let queue=[],now; window.requestAnimationFrame=f=>queue.push(f);
-    window.advance=(n=1)=>{now??=performance.now();while(n-->0){window.skipDraw=n>0;now+=200;queue.splice(0).forEach(f=>f(now))}}""")
+    window.advance=(n=1)=>{now??=performance.now();while(n-->0){window.skipDraw=!window.capture||n>0;now+=200;queue.splice(0).forEach(f=>f(now))}}""")
     def tick(n=1):
         p.evaluate("n=>advance(n)",n)
         assert not errors,errors
@@ -21,7 +21,8 @@ with sync_playwright() as pw:
         tick(n)
         p.keyboard.up(k)
     def snap(name):
-        p.screenshot(path="screenshots/"+("walk-" if walk else "")+name+".jpg",quality=88)
+        p.evaluate("window.capture=true;advance(1);window.capture=false")
+        p.screenshot(path="screenshots/"+("late-" if late else "walk-" if walk else "")+name+".jpg",quality=88)
     def choose(label):
         p.get_by_role("button",name=label,exact=True).first.evaluate("el=>el.click()")
         tick()
@@ -30,7 +31,9 @@ with sync_playwright() as pw:
     def use():
         status()
         assert p.locator("#use").is_enabled()
+        assert "air filter" in p.locator("#mission").text_content().lower()
         key('e')
+    late = "--late" in sys.argv
     walk = "--walk" in sys.argv
     p.goto(url)
     tick()
@@ -86,8 +89,56 @@ with sync_playwright() as pw:
     use()
     use()
     use()
+    key("a",1)
+    key("w",30)
+    snap("rail")
+    use()
+    for i in range(3): key("e")
+    key("w",58)
+    snap("court")
+    key("w",40)
+    snap("blind")
+    use()
+    key("e")
+    key("e")
+    key("w",6)
+    snap("locker")
+    use()
+    key("e")
+    if walk:
+        choose("Read directions")
+        key("e")
+    else:
+        choose("Check alignment")
+        p.locator("input").evaluate("e=>{e.value=0;e.dispatchEvent(new Event('input'))}")
+        choose("Check alignment")
+    key("w",7)
+    snap("gate")
+    use()
+    key("e")
+    key("w",14)
+    snap("bus")
+    use()
+    key("e")
+    use()
+    key("e")
+    if late:
+        tick(1700)
+        assert "reserve" in p.locator("#mission").text_content()
+        key("Escape")
+        choose("Return to safety")
+    snap("home")
+    use()
+    key("e")
+    assert "Test the air filter" in p.locator("#goal").text_content()
+    use()
+    tick(8)
+    snap("restored")
+    assert "Clean air" in p.locator("#air").text_content()
+    use()
     snap("end")
-    assert p.locator("dialog[open] h1").text_content()=="One More Run"
+    assert p.locator("dialog[open] h1").text_content()=="Air filter restored"
     assert ("You beat Nia" in p.locator("dialog p").text_content()) != walk
-    print("PASS", "walk" if walk else "race")
+    assert ("backup held" in p.locator("dialog p").text_content()) == late
+    print("PASS", "late" if late else "on time", "walk" if walk else "race")
     b.close()
