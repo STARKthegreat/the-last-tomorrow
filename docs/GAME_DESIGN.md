@@ -5,7 +5,7 @@ Preproduction baseline for the browser greybox. Contains campaign spoilers.
 
 > Fourteen-year-old Eli leaves home to repair a fan. He finds four seconds of his sister’s voice.
 
-[Gameplay Mechanics Bible](GAMEPLAY_MECHANICS.md) · [Prologue Level Design](PROLOGUE_LEVEL_DESIGN.md) · [Storyboard](PROLOGUE.md) · [World Bible](WORLD_BIBLE.md) · [Cast](CHARACTERS.md)
+[Preproduction checklist](PREPRODUCTION.md) · [Gameplay Mechanics Bible](GAMEPLAY_MECHANICS.md) · [Prologue Level Design](PROLOGUE_LEVEL_DESIGN.md) · [Storyboard](PROLOGUE.md) · [World Bible](WORLD_BIBLE.md) · [Cast](CHARACTERS.md)
 
 Use this document for player experience, story and scope. The Mechanics Bible owns inputs, state changes and tuning. The level document owns distances, encounter staging and acceptance tests. The storyboard supplies shot references. The [README](../README.md) describes the earlier build. V1.0 sets the design for the next build. It makes no claim that these features have shipped or passed playtesting.
 
@@ -121,11 +121,11 @@ Start the recording when Eli takes the board beside the shutter. Let the yellow 
 
 **One More Run** · [P01–P08 greybox plan](PROLOGUE_LEVEL_DESIGN.md)
 
-**12–15 minutes before the Chapter 1 title.** The initial objective is *Get the tabletop fan through tonight*. No global rescue briefing. No professor portrait. Keep the time machine out of sight.
+**12–15 minutes before the Chapter 1 title.** The initial objective is *Fix the air filter before nightfall*. No global rescue briefing. No professor portrait. Keep the time machine out of sight.
 
 ### 1 · The room above the sea · 0–4 minutes
 
-Open on the tabletop fan ticking twice and missing the third beat. The player can look around immediately. Hold the bent spanner against the housing to find the fault. The brush is worn through. A picture inside the cover shows the same part in a bus ventilation motor. The battery will last until dusk, so there is no real-time countdown.
+Open on the home air filter’s tabletop fan ticking twice and missing the third beat. The player can look around immediately. Hold the bent spanner against the housing to find the fault. The brush is worn through. A picture inside the cover shows the same part in a bus ventilation motor. Rehema identifies the bus at Depot 7. Keep the repair objective visible through every optional activity. The battery lasts until 18:00 in game time. Rehema supplies emergency power if Eli runs late. No forced restart.
 
 Eli opens the tin for breakfast. Three spoons rattle. He picks one up. Across the gap Rehema sends over a flatbread wrapped in yesterday’s filter bulletin.
 
@@ -205,7 +205,7 @@ Before the title, players should know Eli’s age, what happened to his father, 
 | Chapter | Place and player action | Reveal or consequence |
 |---|---|---|
 | 1 · The Signal | In 2230, recover a power cell, open a sealed checkpoint and start the ring. | Eli hears Nia with Asha. Micheal’s signature appears twice. The console locks onto 2026 and Eli hears his own warning. |
-| 2 · Before the Water | Return the brush and recording to Rehema. Decide to follow the archive key back to its source. In 2026, find the workshop while the city still works. | Eli finds the public emergency override. A recovered audit reveals Micheal knowingly approved private transfers. Eli confronts him over the radio. Eli leaves the override instructions where future engineers can find them. |
+| 2 · Before the Water | Bring the recording to Rehema and check the repaired filter. Decide to follow the archive key back to its source. In 2026, find the workshop while the city still works. | Eli finds the public emergency override. A recovered audit reveals Micheal knowingly approved private transfers. Eli confronts him over the radio. Eli leaves the override instructions where future engineers can find them. |
 | 3 · The List | Follow the ring’s next recorded test to 2091. Compare shelter allocations with pump capacity and divert one bus to an excluded district. | Eden began selecting survivors in 2091. Micheal releases his own audit trail to the shelters, knowing it implicates him. The sponsors diverted backup power to private reserves. The bus Eli warned himself about takes passengers to a screening centre. |
 | 4 · The Last Tomorrow | Return to the changed city in 2230. Use the preserved override to reconnect the districts. Send the warning to Nia’s handheld before routing the ring’s remaining power to the pumps. | Rooftop scrubbers restart across the district. Asha and Nia use their service logs to call the excluded shelters. Nia asks Eli whether he finally beat 38 seconds. The city has time to rebuild, and the ring goes dark. |
 
@@ -285,7 +285,7 @@ The ladder joins safe landings before either cache. The first kit supplies both 
 > *A long pause. Paper sliding across a desk.*  
 > **Micheal** · “Then you know where the blue line ends.”
 
-The radio cuts out. Eli wants the passenger records. The player has the brush by the time they leave the bus. Give them time to mark P-3 and send Rehema a short route update. The next objective reads **Find out where Mum’s bus went**. The time machine is still a secret.
+The radio cuts out. Eli wants the passenger records. The player has the brush by the time they leave the bus. The family repair takes priority. Call Rehema’s ferry, fit the recovered brush at home, then test for three steady beats. Return to the depot with the strip still in the notebook. Give them time to mark P-3 and send Rehema a short route update. The next objective reads **Find out where Mum’s bus went**. The time machine is still a secret.
 
 **Map behaviour.** The paper map is always recoverable from the notebook. The dispatch strip completes the route even if picked up before tuning. Tap each landmark for an accessible text direction and a sketch. Mirror the fish symbols in the world. If a player gets lost, offer a bearing to the last known landmark. The paper never predicts enemy positions.
 
@@ -329,7 +329,7 @@ The console displays the first anchor, 2026. A second signal cuts across it, und
 
 > **Eli** · “Could you leave that bed made up tonight?”
 
-Cut there. The discovery has changed where he is willing to sleep. He still has his board, his mother’s map and the brush for the fan.
+Cut there. The discovery has changed where he is willing to sleep. He still has his board, his mother’s map and a copy of the dispatch record.
 
 ## Rules
 
@@ -344,7 +344,7 @@ For the next design test, replace the compulsory scavenger checklist with **one 
 | Phase | Required | Optional or recoverable |
 |---|---|---|
 | Home to booth | Diagnose the fan, take breakfast and board, seal suit, complete the crate and rail scenes, lower the blind, align the map. | Walking, assisted skating and manual skating lead to the same door. A skipped memory still records essential facts. |
-| Bus to gate | Keep the brush for home. Recover the loom and complete the map. Tune the bus radio. Take one kit. Repair the relay. | Throw stones or wait. Cross between routes before the caches. Keep the cell for the ring. |
+| Bus to gate | Return home, install the brush and test the filter. Recover the loom and complete the map. Tune the bus radio. Take one kit. Repair the relay. | Throw stones or wait. Cross between routes before the caches. Keep the cell for the ring. |
 | Lab | Check the recording and signatures, restore contact, test the cutoff, consent to one loan, match the three stations and call home. | Ask questions in any order. Leave and return. Retry the sequence without losing anything. |
 
 Use the [mechanics and recovery rules](GAMEPLAY_MECHANICS.md) for the exact gates. A normal prologue has no hostile patrol, compulsory race or damaging ash. The first shot occurs after the bus. The first chapter ends before anyone crosses.
