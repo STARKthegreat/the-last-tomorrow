@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>One More Run · The Last Tomorrow</title>
+  </head>
+  <body>
+    <canvas id="world"></canvas>
+    <header>
+      <small id="area"></small>
+      <div id="goal"></div>
+    </header>
+    <nav>
+      <button id="camera">C · View</button><button id="book">M · Notes</button
+      ><button id="pause">Pause</button>
+    </nav>
+    <div id="pin"></div>
+    <output id="stats"></output>
+    <footer>
+      <div id="sub" aria-live="polite"></div>
+      <button id="use"></button>
+    </footer>
+    <div id="help">
+      WASD / Arrows &nbsp; Move　 Drag / IJKL &nbsp; Look　 Shift &nbsp; Run　
+      Esc &nbsp; Pause
+    </div>
+    <div id="stick"><i></i></div>
+    <div id="ride">
+      <button id="push">Push</button><button id="brake">Brake</button>
+    </div>
+    <dialog>
+      <small id="when"></small>
+      <h1></h1>
+      <div id="frame"></div>
+      <p></p>
+      <section></section>
+    </dialog>
+    <script type="module" src="/src/prologue.js"></script>
+  </body>
+</html>
