@@ -2,9 +2,9 @@
 
 Updated 30 December 2026 · [Design baseline](GAME_DESIGN.md#build-plan) · [Review branch and discussion](https://github.com/STARKthegreat/the-last-tomorrow/pull/3)
 
-**Current milestone — Playtest 03, the fork and relay.** The playable route starts at the fan and ends when the checkpoint opens. Use /prologue.html. The root URL still loads the earlier Chapter 1 prototype. The review branch has not been merged into production.
+**Current milestone — Playtest 04, Chapter 1 greybox.** Start at /prologue.html. The playable route now runs from the failing filter through P-3 to the final call home. [Review the route, screenshots and Chromium checks](PLAYTEST_04.md). The root URL still loads the earlier prototype. This branch remains under review.
 
-**Next decision.** Can a new player understand the link between Asha’s map and the dispatch strip, read the drone warning and choose a route without coaching? Test those three questions before committing to finished art. The next playable area is the P-3 laboratory.
+**Next decision.** Do new players understand why Eli trusts Micheal with one test and why he finally asks for the bed? Run the unaided review before approving the vertical slice. The outstanding controls, stealth and asset checks below remain open.
 
 ## How we maintain this page
 
@@ -47,11 +47,12 @@ Update this file in the same pull request as each milestone. Check a box only fo
 
 ## 3 · P-3 laboratory
 
-- [ ] Stage lift entry, Save 3 and the open-door meeting. Preserve the cell, map, radio and repaired filter.
-- [ ] Let players replay Nia’s dated recording, compare the two signatures and copy the evidence in either order.
-- [ ] Power the repeater, reach Rehema and test the cutoff. Allow refusal, departure and voluntary return before the loan.
-- [ ] Implement the three pulse stations, accessible clues, retry, safe cutoff and cell return.
-- [ ] End on 2026, Eli’s warning and the two taps home. Check a continuous run and ask players what Micheal has earned.
+- [x] Stage lift entry, Save 3 and the open-door meeting. Preserve the cell, map, radio and repaired filter.
+- [x] Let players replay Nia’s dated recording, compare the two signatures and copy the evidence in either order.
+- [x] Power the repeater, reach Rehema and test the cutoff. Allow refusal, departure and voluntary return before the loan.
+- [x] Implement the three pulse stations, accessible clues, retry, safe cutoff and cell return.
+- [x] End on 2026, Eli’s warning and the two taps home. Verify the ending and replay in a continuous [browser run](PLAYTEST_04.md#browser-verification).
+- [ ] Ask first-time players what Micheal has earned, what the two signatures imply and why Eli calls home. Record answers separately from the automated checks.
 
 ## 4 · Vertical slice and production decision
 
@@ -73,6 +74,7 @@ No first-time player results have been recorded here. Duplicate the row for each
 
 | Date | Milestone | Evidence |
 |---|---|---|
+| 30 Dec 2026 | 04 · P-3 and the closing call | [Chapter run, six gameplay captures and test matrix](PLAYTEST_04.md) |
 | 30 Dec 2026 | 03 · Radio through checkpoint | [Route tests and screenshots](PLAYTEST_03.md) |
 | 30 Dec 2026 | 02 · Repair restored, P06–P08 | [Build b6162b4](https://github.com/STARKthegreat/the-last-tomorrow/commit/b6162b4f9d3dfa3fa7870510e11ba198564779a7) |
 | 30 Dec 2026 | 01 · P01–P05 | [Build 60077ee](https://github.com/STARKthegreat/the-last-tomorrow/commit/60077eee745a833f272195eb21c8ff5aac814e8e) |

@@ -168,7 +168,7 @@ export function buildYard() {
   return { scene, eli, tracer, mirror, gate, light, patrols, pebble, caches };
 }
 
-export function createDepot({ panel, caption, tone, facts, clear }) {
+export function createDepot({ panel, caption, tone, facts, clear, enterLab }) {
   const world = buildYard();
   let x = 0,
     d = 0,
@@ -376,7 +376,7 @@ export function createDepot({ panel, caption, tone, facts, clear }) {
           : "Reach either yellow kit past the ladder"
         : !repaired
           ? "Cross the last sweep to the relay"
-          : "P-3 access restored";
+          : "Take the lift at the relay";
     let label = "";
     action = null;
     const offer = (text, fn) => {
@@ -441,10 +441,11 @@ export function createDepot({ panel, caption, tone, facts, clear }) {
         panel(
           "Checkpoint terminal · P-3",
           "Research grant suspended",
-          "The guard powers down. The lift below the red mast is still running.\n\nEli   “Rehema, I’ve got a name for the place. Pump Research.”\n\nEnd of Playtest 03.",
+          "The guard powers down. The lift below the red mast is still running.\n\nEli   “Rehema, I’ve got a name for the place. Pump Research.”\n\nThe service lift is ready.",
           { "Inspect the gate": () => {} },
         );
       });
+    if (repaired && near(0, 44)) offer("Take lift to P-3", enterLab);
     const i = index();
     if (i >= 0 && near(world.patrols[i].x - 1, hazards[i] - 4) && stones < 3)
       offer("Refill stones", () => {

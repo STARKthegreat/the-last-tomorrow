@@ -1,5 +1,13 @@
 import { createDepot } from "./depot.js";
+import { createLab } from "./laboratory.js";
 let depot = null;
+function enterLab() {
+  clear();
+  caption("");
+  yaw = 0;
+  pitch = 0;
+  depot = createLab({ panel, caption, tone, facts, clear });
+}
 import "./prologue.css";
 import juma from "../docs/boards/juma.webp";
 import map from "../docs/boards/map.webp";
@@ -392,7 +400,7 @@ function finish() {
       (won ? " You beat Nia’s time." : ""),
     {
       "Return to Depot 7": () => {
-        depot = createDepot({ panel, caption, tone, facts, clear });
+        depot = createDepot({ panel, caption, tone, facts, clear, enterLab });
         yaw = 0;
         pitch = -0.08;
         caption("Find the yellow aerial and the empty seat. Use E at each.", 6);
@@ -729,7 +737,9 @@ window.addEventListener("keydown", (e) => {
   if (paused) {
     if ((k === "e" || k === "enter") && !e.repeat) {
       e.preventDefault();
-      dialog.querySelector("button").click();
+      (
+        dialog.querySelector("button:focus") || dialog.querySelector("button")
+      ).click();
     }
     return;
   }
@@ -952,8 +962,9 @@ function tick(dt) {
 function draw() {
   if (depot) {
     const hud = depot.draw({ camera, renderer, third, yaw, pitch });
-    $("area").textContent = "Ch. 1   /   Depot 7   ·   Save " + hud.save;
-    $("mission").textContent = "Trace Mum’s route to P-3";
+    $("area").textContent =
+      "Ch. 1   /   " + (hud.area || "Depot 7") + "   ·   Save " + hud.save;
+    $("mission").textContent = hud.mission || "Trace Mum’s route to P-3";
     $("air").textContent =
       "Filter " + hud.air + "%   " + hud.threat + "   " + hud.inventory;
     $("goal").textContent = hud.goal;
