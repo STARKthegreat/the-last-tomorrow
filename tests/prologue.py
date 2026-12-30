@@ -21,6 +21,7 @@ with sync_playwright() as pw:
         tick(n)
         p.keyboard.up(k)
     def snap(name):
+        if "--switch" in sys.argv or not name.startswith("yard-"): return
         p.evaluate("window.capture=true;advance(1);window.capture=false")
         p.screenshot(path="screenshots/"+("late-" if late else "walk-" if walk else "")+name+".jpg",quality=88)
     def choose(label):
@@ -141,4 +142,56 @@ with sync_playwright() as pw:
     assert ("You beat Nia" in p.locator("dialog p").text_content()) != walk
     assert ("backup held" in p.locator("dialog p").text_content()) == late
     print("PASS", "late" if late else "on time", "walk" if walk else "race")
+    choose("Return to Depot 7")
+    def action(text):
+        status()
+        assert text in p.locator("#use").text_content() and p.locator("#use").is_visible()
+        key("e")
+    key("w",2)
+    if walk: key("c")
+    snap("yard-bus")
+    key("d")
+    action("Tune radio")
+    key("e")
+    key("a",3)
+    action("Pull copper")
+    key("d",2)
+    key("w",8)
+    tick(4)
+    snap("yard-shot")
+    tick(11)
+    assert "100%" in p.locator("#air").text_content()
+    if not walk:
+        key("f")
+        tick(4)
+        assert "(2)" in p.locator("#stone").text_content()
+    key("w",5)
+    snap("yard-fork")
+    toward = "d" if walk else "a"
+    away = "a" if walk else "d"
+    key(toward,5)
+    key("w",22)
+    key(away,3)
+    snap("yard-ladder")
+    if "--switch" in sys.argv:
+        action("Switch via ladder")
+        toward,away=away,toward
+    key(toward,3)
+    key("w",5)
+    action("Take fuse")
+    key(away,3)
+    key("w",16)
+    key(away,2)
+    snap("yard-relay")
+    assert "Save 2" in p.locator("#area").text_content()
+    key("Escape")
+    choose("Return to safety")
+    key("w",16)
+    action("Repair relay")
+    assert "Research grant suspended" in p.locator("dialog h1").text_content()
+    key("e")
+    assert "Cell · Gate open" in p.locator("#air").text_content()
+    assert "Fuse" not in p.locator("#air").text_content()
+    snap("yard-open")
+    print("PASS depot")
     b.close()

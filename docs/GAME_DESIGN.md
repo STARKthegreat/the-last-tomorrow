@@ -5,7 +5,7 @@ Preproduction baseline for the browser greybox. Contains campaign spoilers.
 
 > Fourteen-year-old Eli leaves home to repair a fan. He finds four seconds of his sister’s voice.
 
-[Gameplay Mechanics Bible](GAMEPLAY_MECHANICS.md) · [Prologue Level Design](PROLOGUE_LEVEL_DESIGN.md) · [Storyboard](PROLOGUE.md) · [World Bible](WORLD_BIBLE.md) · [Cast](CHARACTERS.md)
+[Preproduction checklist](PREPRODUCTION.md) · [Gameplay Mechanics Bible](GAMEPLAY_MECHANICS.md) · [Prologue Level Design](PROLOGUE_LEVEL_DESIGN.md) · [Storyboard](PROLOGUE.md) · [World Bible](WORLD_BIBLE.md) · [Cast](CHARACTERS.md)
 
 Use this document for player experience, story and scope. The Mechanics Bible owns inputs, state changes and tuning. The level document owns distances, encounter staging and acceptance tests. The storyboard supplies shot references. The [README](../README.md) describes the earlier build. V1.0 sets the design for the next build. It makes no claim that these features have shipped or passed playtesting.
 

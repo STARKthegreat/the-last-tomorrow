@@ -1,3 +1,5 @@
+import { createDepot } from "./depot.js";
+let depot = null;
 import "./prologue.css";
 import juma from "../docs/boards/juma.webp";
 import map from "../docs/boards/map.webp";
@@ -192,7 +194,7 @@ function notes() {
     "Eli’s notes",
     $("mission").textContent +
       " · " +
-      goals[step] +
+      $("goal").textContent +
       "\n\n" +
       facts.join("\n\n"),
     { Back: noop },
@@ -202,7 +204,7 @@ function pause() {
   panel(
     "Session only · Reloading clears progress",
     "Paused",
-    "WASD / arrows to move. Drag or IJKL to look. E to use, C to change view. Follow the gold marker. On the board, push with Up and brake with Down. B to walk.",
+    "WASD / arrows to move. Drag or IJKL to look. E to use, C to change view. Follow the gold marker. On the board, push with Up and brake with Down. B to walk. In the yard F throws at nearby metal. Step outside the beam before it locks.",
     {
       Resume: noop,
       Notebook: notes,
@@ -294,6 +296,12 @@ const displayTime = (t) =>
   ":" +
   String(t % 60).padStart(2, "0");
 function recover() {
+  if (depot) {
+    depot.recover();
+    yaw = 0;
+    pitch = -0.07;
+    return;
+  }
   x = step >= 17 ? -0.75 : 0;
   s =
     step < 6 || step >= 17
@@ -383,6 +391,12 @@ function finish() {
       ".\n\nRehema   “I can hear it from here.”\nEli   “Save me the burnt bit of the bread.”\n\nThe dispatch strip is still folded inside Mum’s map." +
       (won ? " You beat Nia’s time." : ""),
     {
+      "Return to Depot 7": () => {
+        depot = createDepot({ panel, caption, tone, facts, clear });
+        yaw = 0;
+        pitch = -0.08;
+        caption("Find the yellow aerial and the empty seat. Use E at each.", 6);
+      },
       "Read notes": notes,
       "Stay home": noop,
       "Play again": () => location.reload(),
@@ -390,7 +404,12 @@ function finish() {
   );
 }
 function act() {
-  if (paused || !ready) return;
+  if (paused) return;
+  if (depot) {
+    depot.use();
+    return;
+  }
+  if (!ready) return;
   eli.reach();
   tone(310);
   switch (step) {
@@ -701,6 +720,7 @@ function changeView() {
   third = !third;
 }
 $("use").onclick = act;
+$("stone").onclick = () => depot?.throwStone();
 $("book").onclick = notes;
 $("pause").onclick = pause;
 $("camera").onclick = changeView;
@@ -715,6 +735,7 @@ window.addEventListener("keydown", (e) => {
   }
   if (e.repeat) return;
   keys.add(k);
+  if (k === "f") depot?.throwStone();
   if (k === "e") act();
   if (k === "c") changeView();
   if (k === "m") notes();
@@ -800,6 +821,10 @@ function tick(dt) {
     -1,
     1,
   );
+  if (depot) {
+    depot.tick(dt, { f, h, yaw, sprint: keys.has("shift") });
+    return;
+  }
   const { a } = route(s);
   let dx = 0,
     ds = 0;
@@ -925,6 +950,22 @@ function tick(dt) {
   }
 }
 function draw() {
+  if (depot) {
+    const hud = depot.draw({ camera, renderer, third, yaw, pitch });
+    $("area").textContent = "Ch. 1   /   Depot 7   ·   Save " + hud.save;
+    $("mission").textContent = "Trace Mum’s route to P-3";
+    $("air").textContent =
+      "Filter " + hud.air + "%   " + hud.threat + "   " + hud.inventory;
+    $("goal").textContent = hud.goal;
+    $("pin").hidden = true;
+    $("stats").textContent = "";
+    $("use").hidden = !hud.label;
+    $("use").disabled = false;
+    $("use").textContent = "E · " + hud.label;
+    $("stone").hidden = !hud.canThrow;
+    $("stone").textContent = "F · Throw at metal (" + hud.stones + ")";
+    return;
+  }
   const { pos, a } = route(s, x),
     riding = !!isRide();
   const section =
